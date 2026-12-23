@@ -1,0 +1,146 @@
+﻿language,intent_type,difficulty,intent_id,template_seen_in_train,correct,relaxed,with_order,reason,question,gold_sql,pred_sql,gold_result,pred_result,provider,model
+EN,natural_phrasing,easy,C01,False,True,True,True,,How much revenue did kids' clothing bring in during October?,SELECT SUM(revenue) FROM zudio_sales WHERE category='Kids' AND month='October';,"-- Interpreted as: total revenue for kids category in October
+SELECT SUM(revenue) AS total_revenue
+FROM zudio_sales
+WHERE category = 'Kids' AND month = 'October';","1 rows: [(1915271.0,)]","1 rows: [(1915271.0,)]",groq,openai/gpt-oss-120b
+HI,natural_phrasing,easy,C01,False,True,True,True,,अक्टूबर में बच्चों के कपड़ों से कुल कितना राजस्व मिला?,SELECT SUM(revenue) FROM zudio_sales WHERE category='Kids' AND month='October';,"-- Interpreted as: total revenue from kids clothing in October
+SELECT SUM(revenue) AS total_revenue FROM zudio_sales WHERE month = 'October' AND category = 'Kids';","1 rows: [(1915271.0,)]","1 rows: [(1915271.0,)]",groq,openai/gpt-oss-120b
+AR,natural_phrasing,easy,C01,False,True,True,True,,كم بلغت إيرادات ملابس الأطفال خلال شهر أكتوبر؟,SELECT SUM(revenue) FROM zudio_sales WHERE category='Kids' AND month='October';,"-- Interpreted as: total revenue for kids category in October
+SELECT SUM(revenue) AS total_revenue
+FROM zudio_sales
+WHERE category = 'Kids' AND month = 'October';","1 rows: [(1915271.0,)]","1 rows: [(1915271.0,)]",groq,openai/gpt-oss-120b
+ML,natural_phrasing,easy,C01,False,True,True,True,,ഒക്ടോബറിൽ കുട്ടികളുടെ വസ്ത്രങ്ങളിൽ നിന്ന് എത്ര വരുമാനം ലഭിച്ചു?,SELECT SUM(revenue) FROM zudio_sales WHERE category='Kids' AND month='October';,"-- Interpreted as: Sum revenue for Kids category in October
+SELECT SUM(revenue) AS total_revenue
+FROM zudio_sales
+WHERE month = 'October' AND category = 'Kids';","1 rows: [(1915271.0,)]","1 rows: [(1915271.0,)]",groq,openai/gpt-oss-120b
+EN,natural_phrasing,medium,C02,False,True,True,True,,Which three states made us the most profit?,"SELECT state, SUM(sales_profit) FROM zudio_sales GROUP BY state ORDER BY SUM(sales_profit) DESC LIMIT 3;","-- Interpreted as: Which three states had the highest total profit?
+SELECT state, SUM(sales_profit) AS total_profit  
+FROM zudio_sales  
+GROUP BY state  
+ORDER BY total_profit DESC, state  
+LIMIT 3;","3 rows: [('Delhi', 3191315.6), ('Rajasthan', 3187911.6), ('West Bengal', 3242314.8)]","3 rows: [('Delhi', 3191315.6), ('Rajasthan', 3187911.6), ('West Bengal', 3242314.8)]",groq,openai/gpt-oss-120b
+HI,natural_phrasing,medium,C02,False,True,True,True,,सबसे ज़्यादा मुनाफ़ा कमाने वाले तीन राज्य कौन से हैं?,"SELECT state, SUM(sales_profit) FROM zudio_sales GROUP BY state ORDER BY SUM(sales_profit) DESC LIMIT 3;","-- Interpreted as: Find the top three states by total profit.
+SELECT state, SUM(sales_profit) AS total_profit
+FROM zudio_sales
+GROUP BY state
+ORDER BY total_profit DESC, state
+LIMIT 3;","3 rows: [('Delhi', 3191315.6), ('Rajasthan', 3187911.6), ('West Bengal', 3242314.8)]","3 rows: [('Delhi', 3191315.6), ('Rajasthan', 3187911.6), ('West Bengal', 3242314.8)]",groq,openai/gpt-oss-120b
+AR,natural_phrasing,medium,C02,False,True,True,True,,ما هي الولايات الثلاث الأكثر ربحاً لنا؟,"SELECT state, SUM(sales_profit) FROM zudio_sales GROUP BY state ORDER BY SUM(sales_profit) DESC LIMIT 3;","-- Interpreted as: Find the top 3 states by total profit
+SELECT state, SUM(sales_profit) AS total_profit
+FROM zudio_sales
+GROUP BY state
+ORDER BY total_profit DESC
+LIMIT 3;","3 rows: [('Delhi', 3191315.6), ('Rajasthan', 3187911.6), ('West Bengal', 3242314.8)]","3 rows: [('Delhi', 3191315.6), ('Rajasthan', 3187911.6), ('West Bengal', 3242314.8)]",groq,openai/gpt-oss-120b
+ML,natural_phrasing,medium,C02,False,True,True,True,,ഏറ്റവും കൂടുതൽ ലാഭം നേടിത്തന്ന മൂന്ന് സംസ്ഥാനങ്ങൾ ഏതൊക്കെയാണ്?,"SELECT state, SUM(sales_profit) FROM zudio_sales GROUP BY state ORDER BY SUM(sales_profit) DESC LIMIT 3;","-- Interpreted as: Find the top 3 states by total profit
+SELECT state, SUM(sales_profit) AS total_profit
+FROM zudio_sales
+GROUP BY state
+ORDER BY total_profit DESC, state
+LIMIT 3;","3 rows: [('Delhi', 3191315.6), ('Rajasthan', 3187911.6), ('West Bengal', 3242314.8)]","3 rows: [('Delhi', 3191315.6), ('Rajasthan', 3187911.6), ('West Bengal', 3242314.8)]",groq,openai/gpt-oss-120b
+EN,unseen_column,medium,C03,False,True,True,True,,How many different customers bought jackets?,SELECT COUNT(DISTINCT customer_id) FROM zudio_sales WHERE clothing_type='Jackets';,"-- Interpreted as: Count distinct customers who purchased jackets
+SELECT COUNT(DISTINCT customer_id) AS num_customers
+FROM zudio_sales
+WHERE clothing_type = 'Jackets';","1 rows: [(735.0,)]","1 rows: [(735.0,)]",groq,openai/gpt-oss-120b
+HI,unseen_column,medium,C03,False,True,True,True,,कितने अलग-अलग ग्राहकों ने जैकेट खरीदी?,SELECT COUNT(DISTINCT customer_id) FROM zudio_sales WHERE clothing_type='Jackets';,"-- Interpreted as: Count distinct customers who bought jackets
+SELECT COUNT(DISTINCT customer_id) AS num_customers
+FROM zudio_sales
+WHERE clothing_type = 'Jackets';","1 rows: [(735.0,)]","1 rows: [(735.0,)]",groq,openai/gpt-oss-120b
+AR,unseen_column,medium,C03,False,True,True,True,,كم عدد العملاء المختلفين الذين اشتروا الجاكيتات؟,SELECT COUNT(DISTINCT customer_id) FROM zudio_sales WHERE clothing_type='Jackets';,"-- Interpreted as: Count distinct customers who purchased jackets
+SELECT COUNT(DISTINCT customer_id) AS num_customers FROM zudio_sales WHERE clothing_type = 'Jackets';","1 rows: [(735.0,)]","1 rows: [(735.0,)]",groq,openai/gpt-oss-120b
+ML,unseen_column,medium,C03,False,True,True,True,,ജാക്കറ്റ് വാങ്ങിയ എത്ര വ്യത്യസ്ത ഉപഭോക്താക്കളുണ്ട്?,SELECT COUNT(DISTINCT customer_id) FROM zudio_sales WHERE clothing_type='Jackets';,"-- Interpreted as: Count distinct customers who purchased jackets
+SELECT COUNT(DISTINCT customer_id) AS num_customers
+FROM zudio_sales
+WHERE clothing_type = 'Jackets';","1 rows: [(735.0,)]","1 rows: [(735.0,)]",groq,openai/gpt-oss-120b
+EN,unseen_column,medium,C04,False,True,True,True,,What is the average staff count in rented stores?,SELECT AVG(staff_count) FROM zudio_sales WHERE store_type='Rented';,"-- Interpreted as: average staff count in rented stores
+SELECT ROUND(AVG(staff_count), 2) AS avg_staff_count
+FROM zudio_sales
+WHERE store_type = 'Rented';","1 rows: [(11.49,)]","1 rows: [(11.49,)]",groq,openai/gpt-oss-120b
+HI,unseen_column,medium,C04,False,True,True,True,,किराये के स्टोर्स में औसत स्टाफ संख्या कितनी है?,SELECT AVG(staff_count) FROM zudio_sales WHERE store_type='Rented';,"-- Interpreted as: average staff count in rented stores
+SELECT AVG(staff_count) AS avg_staff FROM zudio_sales WHERE store_type = 'Rented';","1 rows: [(11.49,)]","1 rows: [(11.49,)]",groq,openai/gpt-oss-120b
+AR,unseen_column,medium,C04,False,True,True,True,,ما متوسط عدد الموظفين في المتاجر المستأجرة؟,SELECT AVG(staff_count) FROM zudio_sales WHERE store_type='Rented';,"-- Interpreted as: average staff count in rented stores
+SELECT AVG(staff_count) AS avg_staff FROM zudio_sales WHERE store_type = 'Rented';","1 rows: [(11.49,)]","1 rows: [(11.49,)]",groq,openai/gpt-oss-120b
+ML,unseen_column,medium,C04,False,True,True,True,,വാടക സ്റ്റോറുകളിലെ ശരാശരി ജീവനക്കാരുടെ എണ്ണം എത്രയാണ്?,SELECT AVG(staff_count) FROM zudio_sales WHERE store_type='Rented';,"-- Interpreted as: average staff count in rented stores
+SELECT AVG(staff_count) AS avg_staff FROM zudio_sales WHERE store_type = 'Rented';","1 rows: [(11.49,)]","1 rows: [(11.49,)]",groq,openai/gpt-oss-120b
+EN,unseen_city,easy,C05,False,True,True,True,,How many items did we sell in Visakhapatnam?,SELECT SUM(quantity) FROM zudio_sales WHERE city='Visakhapatnam';,"-- Interpreted as: total number of items (quantity) sold in Visakhapatnam
+SELECT SUM(quantity) AS total_items FROM zudio_sales WHERE city = 'Visakhapatnam';","1 rows: [(894.0,)]","1 rows: [(894.0,)]",groq,openai/gpt-oss-120b
+HI,unseen_city,easy,C05,False,True,True,True,,Visakhapatnam में कुल कितने आइटम बिके?,SELECT SUM(quantity) FROM zudio_sales WHERE city='Visakhapatnam';,"-- Interpreted as: Count total items sold in Visakhapatnam
+SELECT SUM(quantity) AS total_quantity FROM zudio_sales WHERE city = 'Visakhapatnam';","1 rows: [(894.0,)]","1 rows: [(894.0,)]",groq,openai/gpt-oss-120b
+AR,unseen_city,easy,C05,False,True,True,True,,كم عدد القطع التي بعناها في Visakhapatnam؟,SELECT SUM(quantity) FROM zudio_sales WHERE city='Visakhapatnam';,"-- Interpreted as: number of pieces sold in Visakhapatnam
+SELECT SUM(quantity) AS total_quantity FROM zudio_sales WHERE city = 'Visakhapatnam';","1 rows: [(894.0,)]","1 rows: [(894.0,)]",groq,openai/gpt-oss-120b
+ML,unseen_city,easy,C05,False,True,True,True,,Visakhapatnam-ൽ ആകെ എത്ര ഇനങ്ങൾ വിറ്റു?,SELECT SUM(quantity) FROM zudio_sales WHERE city='Visakhapatnam';,"-- Interpreted as: Count total quantity of items sold in Visakhapatnam
+SELECT SUM(quantity) AS total_items FROM zudio_sales WHERE city = 'Visakhapatnam';","1 rows: [(894.0,)]","1 rows: [(894.0,)]",groq,openai/gpt-oss-120b
+EN,code_mixed_typos,medium,C06,False,True,True,True,,totl revnue in Gujrat for womens category,SELECT SUM(revenue) FROM zudio_sales WHERE state='Gujarat' AND category='Women';,"-- Interpreted as: total revenue in Gujarat for Women category
+SELECT SUM(revenue) AS total_revenue
+FROM zudio_sales
+WHERE state = 'Gujarat' AND category = 'Women';","1 rows: [(2548787.0,)]","1 rows: [(2548787.0,)]",groq,openai/gpt-oss-120b
+HI,code_mixed_typos,medium,C06,False,True,True,True,,Gujarat में Women category का total revenue बताओ,SELECT SUM(revenue) FROM zudio_sales WHERE state='Gujarat' AND category='Women';,"-- Interpreted as: total revenue for Women category in Gujarat
+SELECT SUM(revenue) AS total_revenue
+FROM zudio_sales
+WHERE state = 'Gujarat' AND category = 'Women';","1 rows: [(2548787.0,)]","1 rows: [(2548787.0,)]",groq,openai/gpt-oss-120b
+AR,code_mixed_typos,medium,C06,False,True,True,True,,اعطني total revenue لفئة Women في Gujarat,SELECT SUM(revenue) FROM zudio_sales WHERE state='Gujarat' AND category='Women';,"-- Interpreted as: total revenue for Women category in Gujarat
+SELECT SUM(revenue) AS total_revenue FROM zudio_sales WHERE category = 'Women' AND state = 'Gujarat';","1 rows: [(2548787.0,)]","1 rows: [(2548787.0,)]",groq,openai/gpt-oss-120b
+ML,code_mixed_typos,medium,C06,False,True,True,True,,Gujarat-ലെ Women category-യുടെ total revenue പറയൂ,SELECT SUM(revenue) FROM zudio_sales WHERE state='Gujarat' AND category='Women';,"-- Interpreted as: total revenue for Women category in Gujarat
+SELECT SUM(revenue) AS total_revenue
+FROM zudio_sales
+WHERE state = 'Gujarat' AND category = 'Women';","1 rows: [(2548787.0,)]","1 rows: [(2548787.0,)]",groq,openai/gpt-oss-120b
+EN,time_expression,hard,C07,False,True,True,True,,What was our total revenue in the second half of the year?,SELECT SUM(revenue) FROM zudio_sales WHERE order_date >= '2024-07-01';,"-- Interpreted as: total revenue for months July through December
+SELECT SUM(revenue) AS total_revenue
+FROM zudio_sales
+WHERE month IN ('July','August','September','October','November','December');","1 rows: [(29054517.0,)]","1 rows: [(29054517.0,)]",groq,openai/gpt-oss-120b
+HI,time_expression,hard,C07,False,True,True,True,,साल की दूसरी छमाही में कुल राजस्व कितना रहा?,SELECT SUM(revenue) FROM zudio_sales WHERE order_date >= '2024-07-01';,"-- Interpreted as: total revenue for the second half of the year (July-December)
+SELECT SUM(revenue) AS total_revenue
+FROM zudio_sales
+WHERE month IN ('July', 'August', 'September', 'October', 'November', 'December');","1 rows: [(29054517.0,)]","1 rows: [(29054517.0,)]",groq,openai/gpt-oss-120b
+AR,time_expression,hard,C07,False,True,True,True,,ما هو إجمالي الإيرادات في النصف الثاني من العام؟,SELECT SUM(revenue) FROM zudio_sales WHERE order_date >= '2024-07-01';,"-- Interpreted as: total revenue for July-December
+SELECT SUM(revenue) AS total_revenue
+FROM zudio_sales
+WHERE month IN ('July', 'August', 'September', 'October', 'November', 'December');","1 rows: [(29054517.0,)]","1 rows: [(29054517.0,)]",groq,openai/gpt-oss-120b
+ML,time_expression,hard,C07,False,True,True,True,,വർഷത്തിന്റെ രണ്ടാം പകുതിയിൽ മൊത്തം വരുമാനം എത്രയായിരുന്നു?,SELECT SUM(revenue) FROM zudio_sales WHERE order_date >= '2024-07-01';,"-- Interpreted as: total revenue for the second half of the year
+SELECT SUM(revenue) AS total_revenue
+FROM zudio_sales
+WHERE month IN ('July', 'August', 'September', 'October', 'November', 'December');","1 rows: [(29054517.0,)]","1 rows: [(29054517.0,)]",groq,openai/gpt-oss-120b
+EN,percentage,hard,C08,False,True,True,True,,What percentage of sales happened in rented stores?,"SELECT ROUND(100.0*SUM(CASE WHEN store_type='Rented' THEN 1 ELSE 0 END)/COUNT(*),2) FROM zudio_sales;","-- Interpreted as: percentage of sales that occurred in rented stores
+SELECT ROUND(100.0 * SUM(CASE WHEN store_type = 'Rented' THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage_of_rented_sales
+FROM zudio_sales;","1 rows: [(50.31,)]","1 rows: [(50.31,)]",groq,openai/gpt-oss-120b
+HI,percentage,hard,C08,False,True,True,True,,कितने प्रतिशत बिक्री किराये के स्टोर्स में हुई?,"SELECT ROUND(100.0*SUM(CASE WHEN store_type='Rented' THEN 1 ELSE 0 END)/COUNT(*),2) FROM zudio_sales;","-- Interpreted as: percentage of sales that occurred in rented stores
+SELECT ROUND(100.0 * (SELECT COUNT(*) FROM zudio_sales WHERE store_type = 'Rented') / (SELECT COUNT(*) FROM zudio_sales), 2) AS percentage_of_sales_in_rented_stores;","1 rows: [(50.31,)]","1 rows: [(50.31,)]",groq,openai/gpt-oss-120b
+AR,percentage,hard,C08,False,True,True,True,,ما نسبة المبيعات التي تمت في المتاجر المستأجرة؟,"SELECT ROUND(100.0*SUM(CASE WHEN store_type='Rented' THEN 1 ELSE 0 END)/COUNT(*),2) FROM zudio_sales;","-- Interpreted as: percentage of total sales that occurred in rented stores
+SELECT ROUND(100.0 * (SELECT COUNT(*) FROM zudio_sales WHERE store_type = 'Rented') / (SELECT COUNT(*) FROM zudio_sales), 2) AS percentage;","1 rows: [(50.31,)]","1 rows: [(50.31,)]",groq,openai/gpt-oss-120b
+ML,percentage,hard,C08,False,True,True,True,,വിൽപ്പനകളിൽ എത്ര ശതമാനം വാടക സ്റ്റോറുകളിലാണ്?,"SELECT ROUND(100.0*SUM(CASE WHEN store_type='Rented' THEN 1 ELSE 0 END)/COUNT(*),2) FROM zudio_sales;","-- Interpreted as: Calculate the percentage of sales that occurred in rented stores
+SELECT ROUND(100.0 * (SELECT COUNT(*) FROM zudio_sales WHERE store_type = 'Rented') / (SELECT COUNT(*) FROM zudio_sales), 2) AS percentage_of_rented_sales;","1 rows: [(50.31,)]","1 rows: [(50.31,)]",groq,openai/gpt-oss-120b
+EN,natural_phrasing,easy,C09,False,True,True,True,,What is the price of the most expensive item in the Women category?,SELECT MAX(price) FROM zudio_sales WHERE category='Women';,"-- Interpreted as: Find the maximum price of a Women category item
+SELECT MAX(price) AS max_price FROM zudio_sales WHERE category = 'Women';","1 rows: [(2997.0,)]","1 rows: [(2997.0,)]",groq,openai/gpt-oss-120b
+HI,natural_phrasing,easy,C09,False,True,True,True,,महिला श्रेणी में सबसे महंगे आइटम की कीमत क्या है?,SELECT MAX(price) FROM zudio_sales WHERE category='Women';,"-- Interpreted as: Find the maximum price among women category items
+SELECT MAX(price) AS max_price FROM zudio_sales WHERE category = 'Women';","1 rows: [(2997.0,)]","1 rows: [(2997.0,)]",groq,openai/gpt-oss-120b
+AR,natural_phrasing,easy,C09,False,True,True,True,,ما هو سعر أغلى منتج في فئة النساء؟,SELECT MAX(price) FROM zudio_sales WHERE category='Women';,"-- Interpreted as: What is the maximum price of a product in the Women category?
+SELECT MAX(price) AS max_price FROM zudio_sales WHERE category = 'Women';","1 rows: [(2997.0,)]","1 rows: [(2997.0,)]",groq,openai/gpt-oss-120b
+ML,natural_phrasing,easy,C09,False,True,True,True,,സ്ത്രീകളുടെ വിഭാഗത്തിലെ ഏറ്റവും വിലകൂടിയ ഇനത്തിന്റെ വില എത്രയാണ്?,SELECT MAX(price) FROM zudio_sales WHERE category='Women';,"-- Interpreted as: Find the maximum price of items in the Women category
+SELECT MAX(price) AS max_price FROM zudio_sales WHERE category = 'Women';","1 rows: [(2997.0,)]","1 rows: [(2997.0,)]",groq,openai/gpt-oss-120b
+EN,natural_phrasing,medium,C10,False,True,True,True,,"In Karnataka, which type of clothing sells the most units?","SELECT clothing_type, SUM(quantity) FROM zudio_sales WHERE state='Karnataka' GROUP BY clothing_type ORDER BY SUM(quantity) DESC LIMIT 1;","-- Interpreted as: Find the clothing type with highest total units sold in Karnataka
+SELECT clothing_type, SUM(quantity) AS total_quantity
+FROM zudio_sales
+WHERE state = 'Karnataka'
+GROUP BY clothing_type
+ORDER BY total_quantity DESC, clothing_type
+LIMIT 1;","1 rows: [('Hoodies', 509.0)]","1 rows: [('Hoodies', 509.0)]",groq,openai/gpt-oss-120b
+HI,natural_phrasing,medium,C10,False,True,True,True,,कर्नाटक में किस तरह के कपड़े सबसे ज़्यादा बिकते हैं?,"SELECT clothing_type, SUM(quantity) FROM zudio_sales WHERE state='Karnataka' GROUP BY clothing_type ORDER BY SUM(quantity) DESC LIMIT 1;","-- Interpreted as: Find the clothing type with the highest total quantity sold in Karnataka.
+SELECT clothing_type, SUM(quantity) AS total_quantity
+FROM zudio_sales
+WHERE state = 'Karnataka'
+GROUP BY clothing_type
+ORDER BY total_quantity DESC
+LIMIT 1;","1 rows: [('Hoodies', 509.0)]","1 rows: [('Hoodies', 509.0)]",groq,openai/gpt-oss-120b
+AR,natural_phrasing,medium,C10,False,True,True,True,,في كارناتاكا، أي نوع من الملابس يُباع بأكبر عدد من القطع؟,"SELECT clothing_type, SUM(quantity) FROM zudio_sales WHERE state='Karnataka' GROUP BY clothing_type ORDER BY SUM(quantity) DESC LIMIT 1;","-- Interpreted as: Find the clothing type with the highest total quantity sold in Karnataka
+SELECT clothing_type, SUM(quantity) AS total_quantity
+FROM zudio_sales
+WHERE state = 'Karnataka'
+GROUP BY clothing_type
+ORDER BY total_quantity DESC
+LIMIT 1;","1 rows: [('Hoodies', 509.0)]","1 rows: [('Hoodies', 509.0)]",groq,openai/gpt-oss-120b
+ML,natural_phrasing,medium,C10,False,True,True,True,,കർണാടകയിൽ ഏത് തരം വസ്ത്രമാണ് ഏറ്റവും കൂടുതൽ വിറ്റുപോകുന്നത്?,"SELECT clothing_type, SUM(quantity) FROM zudio_sales WHERE state='Karnataka' GROUP BY clothing_type ORDER BY SUM(quantity) DESC LIMIT 1;","-- Interpreted as: Find the clothing type with the highest total quantity sold in Karnataka
+SELECT clothing_type, SUM(quantity) AS total_quantity
+FROM zudio_sales
+WHERE state = 'Karnataka'
+GROUP BY clothing_type
+ORDER BY total_quantity DESC, clothing_type
+LIMIT 1;","1 rows: [('Hoodies', 509.0)]","1 rows: [('Hoodies', 509.0)]",groq,openai/gpt-oss-120b

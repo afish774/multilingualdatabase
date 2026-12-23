@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: lexiconsql-api
+    runtime: python
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -r requirements-render.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: RETRIEVER_BACKEND
+        value: tfidf
+      - key: LLM_PROVIDER
+        value: hf_space
+      - key: HF_SPACE_ID
+        value: afishskibidisigma/qwen3b-multilingual-sql-v2
+      - key: CUSTOM_LORA_NAME
+        value: Qwen2.5-3B-QLoRA-v2
+      - key: LLM_FAILOVER
+        value: "0"
+      - key: ALLOWED_ORIGINS
+        value: "*"

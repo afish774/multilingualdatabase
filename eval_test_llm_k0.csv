@@ -1,0 +1,815 @@
+﻿language,intent_type,difficulty,intent_id,template_seen_in_train,correct,relaxed,with_order,reason,question,gold_sql,pred_sql,gold_result,pred_result,provider,model
+AR,top_sales_list,medium,I033,False,False,False,False,WRONG_RESULT,أكبر 5 مبيعات حسب الإيرادات في غوجارات,"SELECT sale_id, order_date, state, city, clothing_type, revenue FROM zudio_sales WHERE state = 'Gujarat' ORDER BY revenue DESC, sale_id LIMIT 5;","-- Interpreted as: Top 5 sales by revenue in Gujarat
+SELECT sale_id, revenue
+FROM zudio_sales
+WHERE state = 'Gujarat'
+ORDER BY revenue DESC
+LIMIT 5;","5 rows: [(2077.0, '2024-04-21', 'Gujarat', 'Patna', 'Hoodies', 23440.0), (298.0, '2024-11-04', 'Gujarat', 'Nagpur', 'Skirts', 23808.0), (3946.0, '2024-06-12', 'Gujarat', 'Lucknow', 'Dresses', 23992.0)]","5 rows: [(2077.0, 23440.0), (298.0, 23808.0), (3946.0, 23992.0)]",groq,openai/gpt-oss-120b
+AR,date_single,medium,I007,True,True,True,True,,ما هو إجمالي الكمية المباعة في 22 يناير 2024؟,SELECT SUM(quantity) AS total_quantity FROM zudio_sales WHERE order_date = '2024-01-22';,"-- Interpreted as: total quantity sold on 22 January 2024
+SELECT SUM(quantity) AS total_quantity
+FROM zudio_sales
+WHERE order_date = '2024-01-22';","1 rows: [(89.0,)]","1 rows: [(89.0,)]",groq,openai/gpt-oss-120b
+AR,agg_two_filters,medium,I012,False,True,True,True,,ما هو متوسط السعر في المتاجر المستأجرة في المتاجر التي تتوفر بها مواقف سيارات؟,"SELECT ROUND(AVG(price),2) AS avg_price FROM zudio_sales WHERE store_type = 'Rented' AND parking_availability = 'Available';","-- Interpreted as: average price for rented stores where parking is available
+SELECT AVG(price) AS average_price
+FROM zudio_sales
+WHERE store_type = 'Rented'
+  AND parking_availability = 'Available';","1 rows: [(1755.06,)]","1 rows: [(1755.06,)]",groq,openai/gpt-oss-120b
+AR,compare_two,hard,I034,False,True,True,True,,كيف يقارن عدد المبيعات في كارناتاكا مع راجستان؟,"SELECT state, COUNT(*) AS num_sales FROM zudio_sales WHERE state IN ('Karnataka', 'Rajasthan') GROUP BY state ORDER BY state;","-- Interpreted as: compare number of sales between Karnataka and Rajasthan
+SELECT state, COUNT(*) AS number_of_sales
+FROM zudio_sales
+WHERE state IN ('Karnataka', 'Rajasthan')
+GROUP BY state;","2 rows: [('Karnataka', 963.0), ('Rajasthan', 1013.0)]","2 rows: [('Karnataka', 963.0), ('Rajasthan', 1013.0)]",groq,openai/gpt-oss-120b
+AR,group_by,medium,I079,False,True,True,False,,هل يمكنك تفصيل عدد المبيعات حسب الشهر؟,"SELECT month, COUNT(*) AS num_sales FROM zudio_sales GROUP BY month ORDER BY MIN(order_date);","-- Interpreted as: Provide the count of sales for each month
+SELECT month, COUNT(*) AS number_of_sales
+FROM zudio_sales
+GROUP BY month
+ORDER BY month;","12 rows: [('April', 719.0), ('August', 724.0), ('December', 84.0)]","12 rows: [('April', 719.0), ('August', 724.0), ('December', 84.0)]",groq,openai/gpt-oss-120b
+AR,qty_filter,medium,I076,False,True,True,True,,عدد المبيعات بكمية 7 على الأقل في فئة النساء,SELECT COUNT(*) AS num_sales FROM zudio_sales WHERE quantity >= 7 AND category = 'Women';,"-- Interpreted as: Count the number of sales with quantity at least 7 in the Women category
+SELECT COUNT(*) AS number_of_sales
+FROM zudio_sales
+WHERE category = 'Women' AND quantity >= 7;","1 rows: [(663.0,)]","1 rows: [(663.0,)]",groq,openai/gpt-oss-120b
+AR,agg_two_filters,medium,I003,False,True,True,True,,متوسط السعر في المتاجر المزودة بنظام إنذار في إندور,"SELECT ROUND(AVG(price),2) AS avg_price FROM zudio_sales WHERE security_features LIKE '%Alarm%' AND city = 'Indore';","-- Interpreted as: average price in stores with alarm system in Indore
+SELECT AVG(price) AS average_price
+FROM zudio_sales
+WHERE city = 'Indore'
+  AND security_features LIKE '%Alarm%';","1 rows: [(1694.41,)]","1 rows: [(1694.41,)]",groq,openai/gpt-oss-120b
+AR,which_extreme,hard,I052,False,True,True,True,,أي مدينة حققت أقل عدد المبيعات في المتاجر المملوكة؟,"SELECT city, COUNT(*) AS num_sales FROM zudio_sales WHERE store_type = 'Owned' GROUP BY city ORDER BY num_sales ASC, city LIMIT 1;","-- Interpreted as: Find the city with the lowest number of sales in owned stores
+SELECT city, COUNT(*) AS number_of_sales
+FROM zudio_sales
+WHERE store_type = 'Owned'
+GROUP BY city
+ORDER BY COUNT(*) ASC
+LIMIT 1;","1 rows: [('Pondicherry', 76.0)]","1 rows: [('Pondicherry', 76.0)]",groq,openai/gpt-oss-120b
+AR,top_n,medium,I021,False,True,True,True,,أعلى 3 متاجر حسب إجمالي الأرباح,"SELECT store_number, SUM(sales_profit) AS total_profit FROM zudio_sales GROUP BY store_number ORDER BY total_profit DESC, store_number LIMIT 3;","-- Interpreted as: top 3 stores by total profit
+SELECT
+    store_number,
+    SUM(sales_profit) AS total_profit
+FROM zudio_sales
+GROUP BY store_number
+ORDER BY total_profit DESC
+LIMIT 3;","3 rows: [(13.0, 341113.2), (43.0, 335674.8), (68.0, 346195.6)]","3 rows: [(13.0, 341113.2), (43.0, 335674.8), (68.0, 346195.6)]",groq,openai/gpt-oss-120b
+AR,compare_two,hard,I025,False,True,True,True,,كيف يقارن عدد المبيعات في غوجارات مع أوتار براديش؟,"SELECT state, COUNT(*) AS num_sales FROM zudio_sales WHERE state IN ('Gujarat', 'Uttar Pradesh') GROUP BY state ORDER BY state;","-- Interpreted as: Compare the number of sales between Gujarat and Uttar Pradesh
+SELECT state, COUNT(*) AS number_of_sales
+FROM zudio_sales
+WHERE state IN ('Gujarat','Uttar Pradesh')
+GROUP BY state;","2 rows: [('Gujarat', 982.0), ('Uttar Pradesh', 1011.0)]","2 rows: [('Gujarat', 982.0), ('Uttar Pradesh', 1011.0)]",groq,openai/gpt-oss-120b
+AR,compare_two,hard,I002,True,True,True,False,,كيف يقارن إجمالي الكمية المباعة في يونيو مع يوليو؟,"SELECT month, SUM(quantity) AS total_quantity FROM zudio_sales WHERE month IN ('June', 'July') GROUP BY month ORDER BY MIN(order_date);","-- Interpreted as: compare total quantity sold in June vs July
+SELECT month, SUM(quantity) AS total_quantity
+FROM zudio_sales
+WHERE month IN ('June', 'July')
+GROUP BY month;","2 rows: [('July', 3195.0), ('June', 3144.0)]","2 rows: [('July', 3195.0), ('June', 3144.0)]",groq,openai/gpt-oss-120b
+AR,agg_filter,easy,I040,True,True,True,True,,إجمالي الكمية المباعة في المنطقة الغربية,SELECT SUM(quantity) AS total_quantity FROM zudio_sales s JOIN state_regions r ON s.state = r.state WHERE r.region = 'West';,"-- Interpreted as: total quantity sold in the western region
+SELECT SUM(z.quantity) AS total_quantity
+FROM zudio_sales AS z
+JOIN state_regions AS sr ON z.state = sr.state
+WHERE sr.region = 'West';","1 rows: [(8960.0,)]","1 rows: [(8960.0,)]",groq,openai/gpt-oss-120b
+AR,bottom_n,medium,I098,True,True,True,True,,أدنى 3 أشهر حسب عدد المبيعات,"SELECT month, COUNT(*) AS num_sales FROM zudio_sales GROUP BY month ORDER BY num_sales ASC, month LIMIT 3;","-- Interpreted as: lowest 3 months by number of sales
+SELECT month, COUNT(*) AS sales_count
+FROM zudio_sales
+GROUP BY month
+ORDER BY COUNT(*) ASC
+LIMIT 3;","3 rows: [('December', 84.0), ('February', 689.0), ('September', 659.0)]","3 rows: [('December', 84.0), ('February', 689.0), ('September', 659.0)]",groq,openai/gpt-oss-120b
+AR,agg_filter,easy,I048,False,True,True,True,,متوسط الربح لكل عملية بيع في المتاجر المملوكة,"SELECT ROUND(AVG(sales_profit),2) AS avg_profit FROM zudio_sales WHERE store_type = 'Owned';","-- Interpreted as: average profit per sale in owned stores
+SELECT AVG(sales_profit) AS average_profit_per_sale
+FROM zudio_sales
+WHERE store_type = 'Owned';","1 rows: [(3178.14,)]","1 rows: [(3178.14,)]",groq,openai/gpt-oss-120b
+AR,group_by_filter,medium,I072,False,True,True,False,,هل يمكنك تفصيل إجمالي الأرباح حسب الشهر من الجينز؟,"SELECT month, SUM(sales_profit) AS total_profit FROM zudio_sales WHERE clothing_type = 'Jeans' GROUP BY month ORDER BY MIN(order_date);","-- Interpreted as: Provide total profit per month for Jeans sales
+SELECT month, SUM(sales_profit) AS total_profit
+FROM zudio_sales
+WHERE clothing_type = 'Jeans'
+GROUP BY month;","12 rows: [('April', 188684.0), ('August', 192068.8), ('December', 25007.2)]","12 rows: [('April', 188684.0), ('August', 192068.8), ('December', 25007.2)]",groq,openai/gpt-oss-120b
+AR,date_range,hard,I057,True,True,True,True,,ما هو عدد المبيعات من مايو إلى أغسطس؟,SELECT COUNT(*) AS num_sales FROM zudio_sales WHERE order_date >= '2024-05-01' AND order_date < '2024-09-01';,"-- Interpreted as: Count of sales from May to August
+SELECT COUNT(*) FROM zudio_sales
+WHERE month IN ('May','June','July','August');","1 rows: [(2837.0,)]","1 rows: [(2837.0,)]",groq,openai/gpt-oss-120b
+AR,group_by,medium,I043,False,True,True,True,,عدد المبيعات حسب نوع الملابس,"SELECT clothing_type, COUNT(*) AS num_sales FROM zudio_sales GROUP BY clothing_type ORDER BY 1;","-- Interpreted as: Count the number of sales per clothing type
+SELECT clothing_type, COUNT(*) AS number_of_sales
+FROM zudio_sales
+GROUP BY clothing_type;","11 rows: [('Dresses', 748.0), ('Hoodies', 704.0), ('Jackets', 735.0)]","11 rows: [('Dresses', 748.0), ('Hoodies', 704.0), ('Jackets', 735.0)]",groq,openai/gpt-oss-120b
+AR,agg_filter,easy,I038,False,True,True,True,,أعلى سعر في كولكاتا,SELECT MAX(price) AS max_price FROM zudio_sales WHERE city = 'Kolkata';,"-- Interpreted as: highest unit price in Kolkata
+SELECT MAX(price) AS max_price
+FROM zudio_sales
+WHERE city = 'Kolkata';","1 rows: [(2982.0,)]","1 rows: [(2982.0,)]",groq,openai/gpt-oss-120b
+AR,price_filter,medium,I027,True,False,False,False,WRONG_RESULT,احسب المبيعات التي يزيد سعرها عن 1500 روبية في شهر يوليو,SELECT COUNT(*) AS num_sales FROM zudio_sales WHERE price > 1500 AND month = 'July';,"-- Interpreted as: Calculate total revenue for sales with price > 1500 in July
+SELECT SUM(revenue) AS total_revenue
+FROM zudio_sales
+WHERE price > 1500
+  AND month = 'July';","1 rows: [(422.0,)]","1 rows: [(4249956.0,)]",groq,openai/gpt-oss-120b
+AR,group_by,medium,I058,False,False,False,False,WRONG_RESULT,هل يمكنك تفصيل متوسط الربح لكل عملية بيع حسب المنطقة؟,"SELECT r.region, ROUND(AVG(sales_profit),2) AS avg_profit FROM zudio_sales s JOIN state_regions r ON s.state = r.state GROUP BY r.region ORDER BY r.region;","-- Interpreted as: Provide total profit (as per rule) for each region, grouping by region
+SELECT r.region, SUM(s.sales_profit) AS profit  
+FROM zudio_sales s  
+JOIN state_regions r ON s.state = r.state  
+GROUP BY r.region;","4 rows: [('East', 3301.75), ('North', 3144.07), ('South', 3179.41)]","4 rows: [('East', 3242314.8), ('North', 9542241.2), ('South', 6120370.8)]",groq,openai/gpt-oss-120b
+AR,price_filter,medium,I024,True,False,False,False,WRONG_RESULT,احسب المبيعات التي يزيد سعرها عن 1500 روبية في فئة النساء,SELECT COUNT(*) AS num_sales FROM zudio_sales WHERE price > 1500 AND category = 'Women';,"-- Interpreted as: Calculate total revenue for Women category where price > 1500
+SELECT SUM(revenue) AS total_revenue
+FROM zudio_sales
+WHERE price > 1500
+  AND category = 'Women';","1 rows: [(1569.0,)]","1 rows: [(16241672.0,)]",groq,openai/gpt-oss-120b
+AR,having,hard,I019,False,False,False,False,WRONG_RESULT,الأشهر التي يزيد إجمالي الأرباح فيها عن 2300000,"SELECT month, SUM(sales_profit) AS total_profit FROM zudio_sales GROUP BY month HAVING SUM(sales_profit) > 2300000 ORDER BY total_profit DESC;","-- Interpreted as: List months where total profit exceeds 2,300,000
+SELECT month
+FROM zudio_sales
+GROUP BY month
+HAVING SUM(sales_profit) > 2300000;","4 rows: [('August', 2318573.2), ('January', 2304772.4), ('November', 2312898.4)]","4 rows: [('August',), ('January',), ('November',)]",groq,openai/gpt-oss-120b
+AR,date_single,medium,I013,True,True,True,True,,إجمالي الأرباح في 12 يونيو 2024,SELECT SUM(sales_profit) AS total_profit FROM zudio_sales WHERE order_date = '2024-06-12';,"-- Interpreted as: total profit on June 12 2024
+SELECT SUM(sales_profit) AS total_profit
+FROM zudio_sales
+WHERE order_date = '2024-06-12';","1 rows: [(71797.2,)]","1 rows: [(71797.2,)]",groq,openai/gpt-oss-120b
+AR,group_by,medium,I055,False,True,True,True,,متوسط السعر حسب الولاية,"SELECT state, ROUND(AVG(price),2) AS avg_price FROM zudio_sales GROUP BY state ORDER BY 1;","-- Interpreted as: average price per state
+SELECT state, AVG(price) AS average_price
+FROM zudio_sales
+GROUP BY state;","8 rows: [('Delhi', 1739.81), ('Gujarat', 1747.85), ('Karnataka', 1754.58)]","8 rows: [('Delhi', 1739.81), ('Gujarat', 1747.85), ('Karnataka', 1754.58)]",groq,openai/gpt-oss-120b
+AR,compare_two,hard,I002,True,True,True,False,,إجمالي الكمية المباعة: يونيو مقابل يوليو,"SELECT month, SUM(quantity) AS total_quantity FROM zudio_sales WHERE month IN ('June', 'July') GROUP BY month ORDER BY MIN(order_date);","-- Interpreted as: total quantity sold for June versus July
+SELECT month, SUM(quantity) AS total_quantity
+FROM zudio_sales
+WHERE month IN ('June', 'July')
+GROUP BY month;","2 rows: [('July', 3195.0), ('June', 3144.0)]","2 rows: [('July', 3195.0), ('June', 3144.0)]",groq,openai/gpt-oss-120b
+AR,agg_filter,easy,I023,True,True,True,True,,ما هو متوسط السعر في تشيناي؟,"SELECT ROUND(AVG(price),2) AS avg_price FROM zudio_sales WHERE city = 'Chennai';","-- Interpreted as: average price in Chennai
+SELECT AVG(price) AS average_price
+FROM zudio_sales
+WHERE city = 'Chennai';","1 rows: [(1711.33,)]","1 rows: [(1711.33,)]",groq,openai/gpt-oss-120b
+AR,count_distinct,medium,I032,False,True,True,True,,كم عدد المتاجر المختلفة التي سجلت مبيعات في شهر فبراير؟,SELECT COUNT(DISTINCT store_number) AS num_store_number FROM zudio_sales WHERE month = 'February';,"-- Interpreted as: Count distinct stores with sales in February
+SELECT COUNT(DISTINCT store_number) AS distinct_store_count
+FROM zudio_sales
+WHERE month = 'February';","1 rows: [(99.0,)]","1 rows: [(99.0,)]",groq,openai/gpt-oss-120b
+AR,top_sales_list,medium,I124,False,False,False,False,WRONG_RESULT,أظهر أعلى 3 عمليات بيع من حيث الإيرادات في تاميل نادو,"SELECT sale_id, order_date, state, city, clothing_type, revenue FROM zudio_sales WHERE state = 'Tamil Nadu' ORDER BY revenue DESC, sale_id LIMIT 3;","-- Interpreted as: Show the top 3 sales by revenue in Tamil Nadu
+SELECT sale_id, revenue
+FROM zudio_sales
+WHERE state = 'Tamil Nadu'
+ORDER BY revenue DESC
+LIMIT 3;","3 rows: [(252.0, '2024-08-23', 'Tamil Nadu', 'Kanpur', 'Sweaters', 23920.0), (6792.0, '2024-08-15', 'Tamil Nadu', 'Jalna', 'Shirts', 23592.0), (7577.0, '2024-05-24', 'Tamil Nadu', 'Ranchi', 'Dresses', 23896.0)]","3 rows: [(252.0, 23920.0), (6792.0, 23592.0), (7577.0, 23896.0)]",groq,openai/gpt-oss-120b
+AR,group_by_filter,medium,I016,False,True,True,True,,أظهر متوسط السعر حسب نوع المتجر في كارناتاكا,"SELECT store_type, ROUND(AVG(price),2) AS avg_price FROM zudio_sales WHERE state = 'Karnataka' GROUP BY store_type ORDER BY 1;","-- Interpreted as: Show average price per store type in Karnataka
+SELECT store_type, AVG(price) AS average_price
+FROM zudio_sales
+WHERE state = 'Karnataka'
+GROUP BY store_type;","2 rows: [('Owned', 1735.06), ('Rented', 1772.51)]","2 rows: [('Owned', 1735.06), ('Rented', 1772.51)]",groq,openai/gpt-oss-120b
+AR,agg_two_filters,medium,I031,False,True,True,True,,أرني متوسط السعر في المتاجر التي تتوفر بها مواقف سيارات في جايبور,"SELECT ROUND(AVG(price),2) AS avg_price FROM zudio_sales WHERE parking_availability = 'Available' AND city = 'Jaipur';","-- Interpreted as: show average unit price for stores with parking available in Jaipur
+SELECT AVG(price) AS average_price
+FROM zudio_sales
+WHERE parking_availability = 'Available'
+  AND city = 'Jaipur';","1 rows: [(1777.44,)]","1 rows: [(1777.44,)]",groq,openai/gpt-oss-120b
+AR,agg_filter,easy,I039,False,True,True,True,,أرني إجمالي الإيرادات في غوجارات,SELECT SUM(revenue) AS total_revenue FROM zudio_sales WHERE state = 'Gujarat';,"-- Interpreted as: Show total revenue for Gujarat
+SELECT SUM(revenue) AS total_revenue
+FROM zudio_sales
+WHERE state = 'Gujarat';","1 rows: [(7626302.0,)]","1 rows: [(7626302.0,)]",groq,openai/gpt-oss-120b
+AR,which_extreme,hard,I022,False,False,False,False,WRONG_RESULT,أي نوع ملابس حقق أعلى عدد المبيعات في غرب البنغال؟,"SELECT clothing_type, COUNT(*) AS num_sales FROM zudio_sales WHERE state = 'West Bengal' GROUP BY clothing_type ORDER BY num_sales DESC, clothing_type LIMIT 1;","-- Interpreted as: Find the clothing type with the highest total quantity sold in West Bengal
+SELECT clothing_type, SUM(quantity) AS total_quantity
+FROM zudio_sales
+WHERE state = 'West Bengal'
+GROUP BY clothing_type
+ORDER BY total_quantity DESC
+LIMIT 1;","1 rows: [('Sweaters', 106.0)]","1 rows: [('Sweaters', 505.0)]",groq,openai/gpt-oss-120b
+AR,which_extreme,hard,I009,False,True,True,True,,أخبرني أي رقم متجر حقق أقل إجمالي الأرباح في فئة النساء,"SELECT store_number, SUM(sales_profit) AS total_profit FROM zudio_sales WHERE category = 'Women' GROUP BY store_number ORDER BY total_profit ASC, store_number LIMIT 1;","-- Interpreted as: Find the store number with the lowest total profit for Women category
+SELECT store_number, SUM(sales_profit) AS total_profit
+FROM zudio_sales
+WHERE category = 'Women'
+GROUP BY store_number
+ORDER BY total_profit ASC
+LIMIT 1;","1 rows: [(81.0, 41261.6)]","1 rows: [(81.0, 41261.6)]",groq,openai/gpt-oss-120b
+AR,top_n,medium,I021,False,True,True,True,,أظهر أعلى 3 متاجر من حيث إجمالي الأرباح,"SELECT store_number, SUM(sales_profit) AS total_profit FROM zudio_sales GROUP BY store_number ORDER BY total_profit DESC, store_number LIMIT 3;","-- Interpreted as: Show top 3 stores by total profit
+SELECT store_number, SUM(sales_profit) AS total_profit
+FROM zudio_sales
+GROUP BY store_number
+ORDER BY total_profit DESC
+LIMIT 3;","3 rows: [(13.0, 341113.2), (43.0, 335674.8), (68.0, 346195.6)]","3 rows: [(13.0, 341113.2), (43.0, 335674.8), (68.0, 346195.6)]",groq,openai/gpt-oss-120b
+AR,group_by,medium,I079,False,True,True,False,,أظهر عدد المبيعات حسب الشهر,"SELECT month, COUNT(*) AS num_sales FROM zudio_sales GROUP BY month ORDER BY MIN(order_date);","-- Interpreted as: Show the number of sales per month
+SELECT month, COUNT(*) AS number_of_sales
+FROM zudio_sales
+GROUP BY month;","12 rows: [('April', 719.0), ('August', 724.0), ('December', 84.0)]","12 rows: [('April', 719.0), ('August', 724.0), ('December', 84.0)]",groq,openai/gpt-oss-120b
+AR,group_by,medium,I065,False,True,True,True,,أظهر متوسط السعر حسب نوع الملابس,"SELECT clothing_type, ROUND(AVG(price),2) AS avg_price FROM zudio_sales GROUP BY clothing_type ORDER BY 1;","-- Interpreted as: Show average price per clothing type
+SELECT clothing_type, AVG(price) AS average_price
+FROM zudio_sales
+GROUP BY clothing_type;","11 rows: [('Dresses', 1765.35), ('Hoodies', 1725.46), ('Jackets', 1752.83)]","11 rows: [('Dresses', 1765.35), ('Hoodies', 1725.46), ('Jackets', 1752.83)]",groq,openai/gpt-oss-120b
+AR,agg_two_filters,medium,I003,False,True,True,True,,أرني متوسط السعر في المتاجر المزودة بنظام إنذار في إندور,"SELECT ROUND(AVG(price),2) AS avg_price FROM zudio_sales WHERE security_features LIKE '%Alarm%' AND city = 'Indore';","-- Interpreted as: Show average price for stores with an alarm system in Indore
+SELECT AVG(price) AS average_price
+FROM zudio_sales
+WHERE city = 'Indore'
+  AND security_features LIKE '%Alarm%';","1 rows: [(1694.41,)]","1 rows: [(1694.41,)]",groq,openai/gpt-oss-120b
+AR,agg_filter,easy,I015,False,True,True,True,,أرني أعلى سعر في دلهي,SELECT MAX(price) AS max_price FROM zudio_sales WHERE state = 'Delhi';,"-- Interpreted as: Show the highest unit price in Delhi
+SELECT MAX(price) AS max_price
+FROM zudio_sales
+WHERE state = 'Delhi';","1 rows: [(2994.0,)]","1 rows: [(2994.0,)]",groq,openai/gpt-oss-120b
+AR,compare_two,hard,I034,False,True,True,True,,قارن عدد المبيعات بين كارناتاكا وراجستان,"SELECT state, COUNT(*) AS num_sales FROM zudio_sales WHERE state IN ('Karnataka', 'Rajasthan') GROUP BY state ORDER BY state;","-- Interpreted as: Compare number of sales between Karnataka and Rajasthan
+SELECT state,
+       COUNT(*) AS number_of_sales
+FROM zudio_sales
+WHERE state IN ('Karnataka', 'Rajasthan')
+GROUP BY state;","2 rows: [('Karnataka', 963.0), ('Rajasthan', 1013.0)]","2 rows: [('Karnataka', 963.0), ('Rajasthan', 1013.0)]",groq,openai/gpt-oss-120b
+AR,agg_filter,easy,I048,False,True,True,True,,ما هو متوسط الربح لكل عملية بيع في المتاجر المملوكة؟,"SELECT ROUND(AVG(sales_profit),2) AS avg_profit FROM zudio_sales WHERE store_type = 'Owned';","-- Interpreted as: average profit per sale for owned stores
+SELECT AVG(sales_profit) AS average_profit_per_sale
+FROM zudio_sales
+WHERE store_type = 'Owned';","1 rows: [(3178.14,)]","1 rows: [(3178.14,)]",groq,openai/gpt-oss-120b
+EN,agg_two_filters,medium,I003,False,True,True,True,,What is the average price in stores with an alarm system in Indore?,"SELECT ROUND(AVG(price),2) AS avg_price FROM zudio_sales WHERE security_features LIKE '%Alarm%' AND city = 'Indore';","-- Interpreted as: average unit price for sales in Indore stores that have an alarm security feature
+SELECT AVG(price) AS average_price
+FROM zudio_sales
+WHERE city = 'Indore'
+  AND security_features LIKE '%Alarm%';","1 rows: [(1694.41,)]","1 rows: [(1694.41,)]",groq,openai/gpt-oss-120b
+EN,top_sales_list,medium,I033,False,False,False,False,WRONG_RESULT,Top 5 biggest sales by revenue in Gujarat,"SELECT sale_id, order_date, state, city, clothing_type, revenue FROM zudio_sales WHERE state = 'Gujarat' ORDER BY revenue DESC, sale_id LIMIT 5;","-- Interpreted as: top 5 sales rows by revenue in Gujarat
+SELECT sale_id, revenue
+FROM zudio_sales
+WHERE state = 'Gujarat'
+ORDER BY revenue DESC
+LIMIT 5;","5 rows: [(2077.0, '2024-04-21', 'Gujarat', 'Patna', 'Hoodies', 23440.0), (298.0, '2024-11-04', 'Gujarat', 'Nagpur', 'Skirts', 23808.0), (3946.0, '2024-06-12', 'Gujarat', 'Lucknow', 'Dresses', 23992.0)]","5 rows: [(2077.0, 23440.0), (298.0, 23808.0), (3946.0, 23992.0)]",groq,openai/gpt-oss-120b
+EN,agg_filter,easy,I038,False,True,True,True,,highest price in Kolkata,SELECT MAX(price) AS max_price FROM zudio_sales WHERE city = 'Kolkata';,"-- Interpreted as: find the highest unit price in Kolkata
+SELECT MAX(price) AS max_price
+FROM zudio_sales
+WHERE city = 'Kolkata';","1 rows: [(2982.0,)]","1 rows: [(2982.0,)]",groq,openai/gpt-oss-120b
+EN,top_sales_list,medium,I033,False,False,False,False,WRONG_RESULT,List the 5 largest sales (by revenue) in Gujarat,"SELECT sale_id, order_date, state, city, clothing_type, revenue FROM zudio_sales WHERE state = 'Gujarat' ORDER BY revenue DESC, sale_id LIMIT 5;","-- Interpreted as: Retrieve the top 5 sales by revenue in Gujarat
+SELECT sale_id, revenue
+FROM zudio_sales
+WHERE state = 'Gujarat'
+ORDER BY revenue DESC
+LIMIT 5;","5 rows: [(2077.0, '2024-04-21', 'Gujarat', 'Patna', 'Hoodies', 23440.0), (298.0, '2024-11-04', 'Gujarat', 'Nagpur', 'Skirts', 23808.0), (3946.0, '2024-06-12', 'Gujarat', 'Lucknow', 'Dresses', 23992.0)]","5 rows: [(2077.0, 23440.0), (298.0, 23808.0), (3946.0, 23992.0)]",groq,openai/gpt-oss-120b
+EN,count_distinct,medium,I032,False,True,True,True,,How many different stores had sales in February?,SELECT COUNT(DISTINCT store_number) AS num_store_number FROM zudio_sales WHERE month = 'February';,"-- Interpreted as: count distinct stores with sales in February
+SELECT COUNT(DISTINCT store_number) AS store_count
+FROM zudio_sales
+WHERE month = 'February';","1 rows: [(99.0,)]","1 rows: [(99.0,)]",groq,openai/gpt-oss-120b
+EN,agg_two_filters,medium,I042,False,True,True,True,,Can you show me the total revenue in stores with CCTV in September?,SELECT SUM(revenue) AS total_revenue FROM zudio_sales WHERE security_features LIKE '%CCTV%' AND month = 'September';,"-- Interpreted as: total revenue for September in stores that have CCTV security
+SELECT SUM(revenue) AS total_revenue
+FROM zudio_sales
+WHERE month = 'September'
+  AND security_features LIKE '%CCTV%';","1 rows: [(2738854.0,)]","1 rows: [(2738854.0,)]",groq,openai/gpt-oss-120b
+EN,agg_two_filters,medium,I042,False,True,True,True,,total revenue in stores with CCTV in September,SELECT SUM(revenue) AS total_revenue FROM zudio_sales WHERE security_features LIKE '%CCTV%' AND month = 'September';,"-- Interpreted as: total revenue in stores with CCTV in September
+SELECT SUM(revenue) AS total_revenue
+FROM zudio_sales
+WHERE month = 'September' AND security_features LIKE '%CCTV%';","1 rows: [(2738854.0,)]","1 rows: [(2738854.0,)]",groq,openai/gpt-oss-120b
+EN,top_n,medium,I021,False,True,True,True,,Show the top 3 stores by total profit,"SELECT store_number, SUM(sales_profit) AS total_profit FROM zudio_sales GROUP BY store_number ORDER BY total_profit DESC, store_number LIMIT 3;","-- Interpreted as: Show the top 3 stores by total profit
+SELECT
+    store_number,
+    SUM(sales_profit) AS total_profit
+FROM zudio_sales
+GROUP BY store_number
+ORDER BY total_profit DESC
+LIMIT 3;","3 rows: [(13.0, 341113.2), (43.0, 335674.8), (68.0, 346195.6)]","3 rows: [(13.0, 341113.2), (43.0, 335674.8), (68.0, 346195.6)]",groq,openai/gpt-oss-120b
+EN,date_single,medium,I013,True,True,True,True,,total profit on 12 June 2024,SELECT SUM(sales_profit) AS total_profit FROM zudio_sales WHERE order_date = '2024-06-12';,"-- Interpreted as: calculate the total profit for sales on 12 June 2024
+SELECT SUM(sales_profit) AS total_profit
+FROM zudio_sales
+WHERE order_date = '2024-06-12';","1 rows: [(71797.2,)]","1 rows: [(71797.2,)]",groq,openai/gpt-oss-120b
+EN,group_by_filter,medium,I044,False,True,True,True,,Show the total quantity sold by state for T-shirts,"SELECT state, SUM(quantity) AS total_quantity FROM zudio_sales WHERE clothing_type = 'T-shirts' GROUP BY state ORDER BY 1;","-- Interpreted as: total quantity sold per state for the clothing type T-shirts
+SELECT state, SUM(quantity) AS total_quantity
+FROM zudio_sales
+WHERE clothing_type = 'T-shirts'
+GROUP BY state;","8 rows: [('Delhi', 432.0), ('Gujarat', 378.0), ('Karnataka', 343.0)]","8 rows: [('Delhi', 432.0), ('Gujarat', 378.0), ('Karnataka', 343.0)]",groq,openai/gpt-oss-120b
+EN,which_extreme,hard,I009,False,True,True,True,,Tell me which store number had the lowest total profit in the Women category,"SELECT store_number, SUM(sales_profit) AS total_profit FROM zudio_sales WHERE category = 'Women' GROUP BY store_number ORDER BY total_profit ASC, store_number LIMIT 1;","-- Interpreted as: Find the store number with the lowest total profit for Women category
+SELECT store_number, SUM(sales_profit) AS total_profit
+FROM zudio_sales
+WHERE category = 'Women'
+GROUP BY store_number
+ORDER BY total_profit ASC
+LIMIT 1;","1 rows: [(81.0, 41261.6)]","1 rows: [(81.0, 41261.6)]",groq,openai/gpt-oss-120b
+EN,group_by_filter,medium,I016,False,True,True,True,,Can you break down the average price by store type in Karnataka?,"SELECT store_type, ROUND(AVG(price),2) AS avg_price FROM zudio_sales WHERE state = 'Karnataka' GROUP BY store_type ORDER BY 1;","-- Interpreted as: average price per store type for stores in Karnataka
+SELECT
+    store_type,
+    AVG(price) AS average_price
+FROM zudio_sales
+WHERE state = 'Karnataka'
+GROUP BY store_type;","2 rows: [('Owned', 1735.06), ('Rented', 1772.51)]","2 rows: [('Owned', 1735.06), ('Rented', 1772.51)]",groq,openai/gpt-oss-120b
+EN,qty_filter,medium,I076,False,True,True,True,,Count the sales where 7 or more items were bought in the Women category,SELECT COUNT(*) AS num_sales FROM zudio_sales WHERE quantity >= 7 AND category = 'Women';,"-- Interpreted as: Count the number of sales rows with quantity >= 7 in the Women category
+SELECT COUNT(*) AS sales_count
+FROM zudio_sales
+WHERE category = 'Women' AND quantity >= 7;","1 rows: [(663.0,)]","1 rows: [(663.0,)]",groq,openai/gpt-oss-120b
+EN,qty_filter,medium,I076,False,True,True,True,,Number of sales with quantity at least 7 in the Women category,SELECT COUNT(*) AS num_sales FROM zudio_sales WHERE quantity >= 7 AND category = 'Women';,"-- Interpreted as: Count of sales where quantity is at least 7 for the Women category
+SELECT COUNT(*) AS number_of_sales
+FROM zudio_sales
+WHERE quantity >= 7
+  AND category = 'Women';","1 rows: [(663.0,)]","1 rows: [(663.0,)]",groq,openai/gpt-oss-120b
+EN,group_by,medium,I055,False,True,True,True,,Show the average price by state,"SELECT state, ROUND(AVG(price),2) AS avg_price FROM zudio_sales GROUP BY state ORDER BY 1;","-- Interpreted as: average price per state
+SELECT state, AVG(price) AS average_price
+FROM zudio_sales
+GROUP BY state;","8 rows: [('Delhi', 1739.81), ('Gujarat', 1747.85), ('Karnataka', 1754.58)]","8 rows: [('Delhi', 1739.81), ('Gujarat', 1747.85), ('Karnataka', 1754.58)]",groq,openai/gpt-oss-120b
+EN,compare_two,hard,I034,False,True,True,True,,Compare the number of sales of Karnataka and Rajasthan,"SELECT state, COUNT(*) AS num_sales FROM zudio_sales WHERE state IN ('Karnataka', 'Rajasthan') GROUP BY state ORDER BY state;","-- Interpreted as: list each of the two states with its total count of sales rows
+SELECT state,
+       COUNT(*) AS number_of_sales
+FROM zudio_sales
+WHERE state IN ('Karnataka', 'Rajasthan')
+GROUP BY state;","2 rows: [('Karnataka', 963.0), ('Rajasthan', 1013.0)]","2 rows: [('Karnataka', 963.0), ('Rajasthan', 1013.0)]",groq,openai/gpt-oss-120b
+EN,top_n,medium,I051,True,True,True,False,,top 5 states by number of sales,"SELECT state, COUNT(*) AS num_sales FROM zudio_sales GROUP BY state ORDER BY num_sales DESC, state LIMIT 5;","-- Interpreted as: top 5 states by number of sales
+SELECT state, COUNT(*) AS number_of_sales
+FROM zudio_sales
+GROUP BY state
+ORDER BY COUNT(*) DESC
+LIMIT 5;","5 rows: [('Delhi', 1011.0), ('Gujarat', 982.0), ('Rajasthan', 1013.0)]","5 rows: [('Delhi', 1011.0), ('Gujarat', 982.0), ('Rajasthan', 1013.0)]",groq,openai/gpt-oss-120b
+EN,agg_all,easy,I064,False,True,True,True,,Can you tell me the total quantity sold across all stores?,SELECT SUM(quantity) AS total_quantity FROM zudio_sales;,"-- Interpreted as: total quantity sold across all stores
+SELECT SUM(quantity) AS total_quantity FROM zudio_sales;","1 rows: [(35699.0,)]","1 rows: [(35699.0,)]",groq,openai/gpt-oss-120b
+EN,which_extreme,hard,I022,False,True,True,True,,Tell me which clothing type had the highest number of sales in West Bengal,"SELECT clothing_type, COUNT(*) AS num_sales FROM zudio_sales WHERE state = 'West Bengal' GROUP BY clothing_type ORDER BY num_sales DESC, clothing_type LIMIT 1;","-- Interpreted as: Find the clothing type with the most sales (by count) in West Bengal
+SELECT clothing_type, COUNT(*) AS number_of_sales
+FROM zudio_sales
+WHERE state = 'West Bengal'
+GROUP BY clothing_type
+ORDER BY COUNT(*) DESC
+LIMIT 1;","1 rows: [('Sweaters', 106.0)]","1 rows: [('Sweaters', 106.0)]",groq,openai/gpt-oss-120b
+EN,group_by,medium,I043,False,True,True,True,,Can you break down the number of sales by clothing type?,"SELECT clothing_type, COUNT(*) AS num_sales FROM zudio_sales GROUP BY clothing_type ORDER BY 1;","-- Interpreted as: break down number of sales by clothing type
+SELECT clothing_type, COUNT(*) AS number_of_sales
+FROM zudio_sales
+GROUP BY clothing_type;","11 rows: [('Dresses', 748.0), ('Hoodies', 704.0), ('Jackets', 735.0)]","11 rows: [('Dresses', 748.0), ('Hoodies', 704.0), ('Jackets', 735.0)]",groq,openai/gpt-oss-120b
+EN,agg_filter,easy,I039,False,True,True,True,,Can you show me the total revenue in Gujarat?,SELECT SUM(revenue) AS total_revenue FROM zudio_sales WHERE state = 'Gujarat';,"-- Interpreted as: total revenue for all sales in Gujarat
+SELECT SUM(revenue) AS total_revenue
+FROM zudio_sales
+WHERE state = 'Gujarat';","1 rows: [(7626302.0,)]","1 rows: [(7626302.0,)]",groq,openai/gpt-oss-120b
+EN,top_n,medium,I004,False,True,True,True,,top 5 months by number of sales,"SELECT month, COUNT(*) AS num_sales FROM zudio_sales GROUP BY month ORDER BY num_sales DESC, month LIMIT 5;","-- Interpreted as: top 5 months by number of sales
+SELECT month, COUNT(*) AS number_of_sales
+FROM zudio_sales
+GROUP BY month
+ORDER BY COUNT(*) DESC
+LIMIT 5;","5 rows: [('August', 724.0), ('March', 733.0), ('May', 721.0)]","5 rows: [('August', 724.0), ('March', 733.0), ('May', 721.0)]",groq,openai/gpt-oss-120b
+EN,group_by_filter,medium,I016,False,True,True,True,,Show the average price by store type in Karnataka,"SELECT store_type, ROUND(AVG(price),2) AS avg_price FROM zudio_sales WHERE state = 'Karnataka' GROUP BY store_type ORDER BY 1;","-- Interpreted as: average price per store type for Karnataka
+SELECT store_type, AVG(price) AS average_price
+FROM zudio_sales
+WHERE state = 'Karnataka'
+GROUP BY store_type;","2 rows: [('Owned', 1735.06), ('Rented', 1772.51)]","2 rows: [('Owned', 1735.06), ('Rented', 1772.51)]",groq,openai/gpt-oss-120b
+EN,group_by_filter,medium,I044,False,True,True,True,,Can you break down the total quantity sold by state for T-shirts?,"SELECT state, SUM(quantity) AS total_quantity FROM zudio_sales WHERE clothing_type = 'T-shirts' GROUP BY state ORDER BY 1;","-- Interpreted as: total quantity sold per state for T-shirts
+SELECT state, SUM(quantity) AS total_quantity
+FROM zudio_sales
+WHERE clothing_type = 'T-shirts'
+GROUP BY state;","8 rows: [('Delhi', 432.0), ('Gujarat', 378.0), ('Karnataka', 343.0)]","8 rows: [('Delhi', 432.0), ('Gujarat', 378.0), ('Karnataka', 343.0)]",groq,openai/gpt-oss-120b
+EN,date_single,medium,I013,True,True,True,True,,Can you show me the total profit on 12 June 2024?,SELECT SUM(sales_profit) AS total_profit FROM zudio_sales WHERE order_date = '2024-06-12';,"-- Interpreted as: total profit for 12 June 2024
+SELECT SUM(sales_profit) AS total_profit
+FROM zudio_sales
+WHERE order_date = '2024-06-12';","1 rows: [(71797.2,)]","1 rows: [(71797.2,)]",groq,openai/gpt-oss-120b
+EN,bottom_n,medium,I098,True,True,True,True,,bottom 3 months by number of sales,"SELECT month, COUNT(*) AS num_sales FROM zudio_sales GROUP BY month ORDER BY num_sales ASC, month LIMIT 3;","-- Interpreted as: retrieve the three months with the lowest number of sales
+SELECT month, COUNT(*) AS number_of_sales
+FROM zudio_sales
+GROUP BY month
+ORDER BY COUNT(*) ASC
+LIMIT 3;","3 rows: [('December', 84.0), ('February', 689.0), ('September', 659.0)]","3 rows: [('December', 84.0), ('February', 689.0), ('September', 659.0)]",groq,openai/gpt-oss-120b
+EN,date_range,hard,I026,False,True,True,True,,total revenue between June and September,SELECT SUM(revenue) AS total_revenue FROM zudio_sales WHERE order_date >= '2024-06-01' AND order_date < '2024-10-01';,"-- Interpreted as: calculate total revenue for sales from June through September inclusive
+SELECT SUM(revenue) AS total_revenue
+FROM zudio_sales
+WHERE month IN ('June', 'July', 'August', 'September');","1 rows: [(22182786.0,)]","1 rows: [(22182786.0,)]",groq,openai/gpt-oss-120b
+EN,price_filter,medium,I027,True,True,True,True,,How many sales had a unit price above ₹1500 in July?,SELECT COUNT(*) AS num_sales FROM zudio_sales WHERE price > 1500 AND month = 'July';,"-- Interpreted as: count of sales with unit price above 1500 in July
+SELECT COUNT(*) AS number_of_sales
+FROM zudio_sales
+WHERE month = 'July' AND price > 1500;","1 rows: [(422.0,)]","1 rows: [(422.0,)]",groq,openai/gpt-oss-120b
+EN,count_distinct,medium,I006,False,True,True,True,,How many different stores had sales in April?,SELECT COUNT(DISTINCT store_number) AS num_store_number FROM zudio_sales WHERE month = 'April';,"-- Interpreted as: Count distinct stores with sales in April
+SELECT COUNT(DISTINCT store_number) AS store_count
+FROM zudio_sales
+WHERE month = 'April';","1 rows: [(100.0,)]","1 rows: [(100.0,)]",groq,openai/gpt-oss-120b
+EN,agg_filter,easy,I035,False,True,True,True,,Can you show me the total revenue for Jackets?,SELECT SUM(revenue) AS total_revenue FROM zudio_sales WHERE clothing_type = 'Jackets';,"-- Interpreted as: total revenue for Jackets
+SELECT SUM(revenue) AS total_revenue
+FROM zudio_sales
+WHERE clothing_type = 'Jackets';","1 rows: [(5761989.0,)]","1 rows: [(5761989.0,)]",groq,openai/gpt-oss-120b
+EN,having,hard,I017,False,False,False,False,WRONG_RESULT,List the stores where the total revenue exceeds 630000,"SELECT store_number, SUM(revenue) AS total_revenue FROM zudio_sales GROUP BY store_number HAVING SUM(revenue) > 630000 ORDER BY total_revenue DESC;","-- Interpreted as: list store numbers with total revenue over 630000
+SELECT store_number
+FROM zudio_sales
+GROUP BY store_number
+HAVING SUM(revenue) > 630000;","49 rows: [(10.0, 650049.0), (100.0, 694075.0), (12.0, 654376.0)]","49 rows: [(10.0,), (100.0,), (12.0,)]",groq,openai/gpt-oss-120b
+EN,qty_filter,medium,I047,False,True,True,True,,Number of sales with quantity at least 4 in stores with parking,SELECT COUNT(*) AS num_sales FROM zudio_sales WHERE quantity >= 4 AND parking_availability = 'Available';,"-- Interpreted as: Count sales where quantity is at least 4 and parking is available
+SELECT COUNT(*) AS number_of_sales
+FROM zudio_sales
+WHERE quantity >= 4
+  AND parking_availability = 'Available';","1 rows: [(2512.0,)]","1 rows: [(2512.0,)]",groq,openai/gpt-oss-120b
+EN,group_by_filter,medium,I018,False,True,True,True,,total profit by store type in stores with CCTV,"SELECT store_type, SUM(sales_profit) AS total_profit FROM zudio_sales WHERE security_features LIKE '%CCTV%' GROUP BY store_type ORDER BY 1;","-- Interpreted as: total profit by store type for stores that have CCTV
+SELECT
+    store_type,
+    SUM(sales_profit) AS total_profit
+FROM zudio_sales
+WHERE security_features LIKE '%CCTV%'
+GROUP BY store_type;","2 rows: [('Owned', 6128679.2), ('Rented', 6193822.4)]","2 rows: [('Owned', 6128679.2), ('Rented', 6193822.4)]",groq,openai/gpt-oss-120b
+EN,having,hard,I019,False,False,False,False,WRONG_RESULT,months with total profit over 2300000,"SELECT month, SUM(sales_profit) AS total_profit FROM zudio_sales GROUP BY month HAVING SUM(sales_profit) > 2300000 ORDER BY total_profit DESC;","-- Interpreted as: list months where total profit exceeds 2,300,000
+SELECT month
+FROM zudio_sales
+GROUP BY month
+HAVING SUM(sales_profit) > 2300000;","4 rows: [('August', 2318573.2), ('January', 2304772.4), ('November', 2312898.4)]","4 rows: [('August',), ('January',), ('November',)]",groq,openai/gpt-oss-120b
+EN,having,hard,I019,False,False,False,False,WRONG_RESULT,Which months have a total profit above 2300000?,"SELECT month, SUM(sales_profit) AS total_profit FROM zudio_sales GROUP BY month HAVING SUM(sales_profit) > 2300000 ORDER BY total_profit DESC;","-- Interpreted as: list months where total profit exceeds 2,300,000
+SELECT month
+FROM zudio_sales
+GROUP BY month
+HAVING SUM(sales_profit) > 2300000;","4 rows: [('August', 2318573.2), ('January', 2304772.4), ('November', 2312898.4)]","4 rows: [('August',), ('January',), ('November',)]",groq,openai/gpt-oss-120b
+EN,count_distinct,medium,I032,False,True,True,True,,Count the stores that recorded sales in February,SELECT COUNT(DISTINCT store_number) AS num_store_number FROM zudio_sales WHERE month = 'February';,"-- Interpreted as: Count distinct stores with sales in February
+SELECT COUNT(DISTINCT store_number) AS store_count
+FROM zudio_sales
+WHERE month = 'February';","1 rows: [(99.0,)]","1 rows: [(99.0,)]",groq,openai/gpt-oss-120b
+EN,qty_filter,medium,I047,False,True,True,True,,How many sales had a quantity of 4 or more in stores with parking?,SELECT COUNT(*) AS num_sales FROM zudio_sales WHERE quantity >= 4 AND parking_availability = 'Available';,"-- Interpreted as: count of sales with quantity ≥ 4 in stores that have parking
+SELECT COUNT(*) AS sales_count
+FROM zudio_sales
+WHERE quantity >= 4
+  AND parking_availability = 'Available';","1 rows: [(2512.0,)]","1 rows: [(2512.0,)]",groq,openai/gpt-oss-120b
+EN,compare_two,hard,I034,False,True,True,True,,How does the number of sales in Karnataka compare with Rajasthan?,"SELECT state, COUNT(*) AS num_sales FROM zudio_sales WHERE state IN ('Karnataka', 'Rajasthan') GROUP BY state ORDER BY state;","-- Interpreted as: comparing number of sales between Karnataka and Rajasthan
+SELECT state,
+       COUNT(*) AS number_of_sales
+FROM zudio_sales
+WHERE state IN ('Karnataka', 'Rajasthan')
+GROUP BY state;","2 rows: [('Karnataka', 963.0), ('Rajasthan', 1013.0)]","2 rows: [('Karnataka', 963.0), ('Rajasthan', 1013.0)]",groq,openai/gpt-oss-120b
+EN,compare_two,hard,I002,True,True,True,False,,total quantity sold: June vs July,"SELECT month, SUM(quantity) AS total_quantity FROM zudio_sales WHERE month IN ('June', 'July') GROUP BY month ORDER BY MIN(order_date);","-- Interpreted as: compute total quantity sold for June and July separately
+SELECT month, SUM(quantity) AS total_quantity
+FROM zudio_sales
+WHERE month IN ('June', 'July')
+GROUP BY month;","2 rows: [('July', 3195.0), ('June', 3144.0)]","2 rows: [('July', 3195.0), ('June', 3144.0)]",groq,openai/gpt-oss-120b
+EN,agg_two_filters,medium,I042,False,True,True,True,,What is the total revenue in stores with CCTV in September?,SELECT SUM(revenue) AS total_revenue FROM zudio_sales WHERE security_features LIKE '%CCTV%' AND month = 'September';,"-- Interpreted as: total revenue for September in stores that have CCTV security
+SELECT SUM(revenue) AS total_revenue
+FROM zudio_sales
+WHERE month = 'September'
+  AND security_features LIKE '%CCTV%';","1 rows: [(2738854.0,)]","1 rows: [(2738854.0,)]",groq,openai/gpt-oss-120b
+HI,agg_filter,easy,I005,True,True,True,True,,मुझे महाराष्ट्र में प्रति बिक्री औसत मुनाफ़ा देखना है,"SELECT ROUND(AVG(sales_profit),2) AS avg_profit FROM zudio_sales WHERE state = 'Maharashtra';","-- Interpreted as: Show the average profit per sale for Maharashtra
+SELECT AVG(sales_profit) AS average_profit_per_sale
+FROM zudio_sales
+WHERE state = 'Maharashtra';","1 rows: [(3168.91,)]","1 rows: [(3168.91,)]",groq,openai/gpt-oss-120b
+HI,which_extreme,hard,I052,False,True,True,True,,स्वामित्व वाले स्टोर्स में सबसे कम बिक्री की संख्या वाला शहर कौन सा है?,"SELECT city, COUNT(*) AS num_sales FROM zudio_sales WHERE store_type = 'Owned' GROUP BY city ORDER BY num_sales ASC, city LIMIT 1;","-- Interpreted as: Find the city with the lowest number of sales among owned stores
+SELECT city, COUNT(*) AS sales_count
+FROM zudio_sales
+WHERE store_type = 'Owned'
+GROUP BY city
+ORDER BY sales_count ASC
+LIMIT 1;","1 rows: [('Pondicherry', 76.0)]","1 rows: [('Pondicherry', 76.0)]",groq,openai/gpt-oss-120b
+HI,having,hard,I019,False,False,False,False,WRONG_RESULT,कुल मुनाफ़ा 2300000 से ऊपर वाले महीने बताइए,"SELECT month, SUM(sales_profit) AS total_profit FROM zudio_sales GROUP BY month HAVING SUM(sales_profit) > 2300000 ORDER BY total_profit DESC;","-- Interpreted as: List months with total profit greater than 2,300,000
+SELECT month
+FROM zudio_sales
+GROUP BY month
+HAVING SUM(sales_profit) > 2300000;","4 rows: [('August', 2318573.2), ('January', 2304772.4), ('November', 2312898.4)]","4 rows: [('August',), ('January',), ('November',)]",groq,openai/gpt-oss-120b
+HI,which_extreme,hard,I022,False,False,False,False,WRONG_RESULT,पश्चिम बंगाल में सबसे ज़्यादा बिक्री की संख्या वाला कपड़ों का प्रकार कौन सा है?,"SELECT clothing_type, COUNT(*) AS num_sales FROM zudio_sales WHERE state = 'West Bengal' GROUP BY clothing_type ORDER BY num_sales DESC, clothing_type LIMIT 1;","-- Interpreted as: Find the clothing type with the highest sales quantity in West Bengal
+SELECT clothing_type, SUM(quantity) AS total_quantity
+FROM zudio_sales
+WHERE state = 'West Bengal'
+GROUP BY clothing_type
+ORDER BY total_quantity DESC
+LIMIT 1;","1 rows: [('Sweaters', 106.0)]","1 rows: [('Sweaters', 505.0)]",groq,openai/gpt-oss-120b
+HI,above_average,hard,I049,False,False,False,False,WRONG_RESULT,ऐसे कपड़ों के प्रकार दिखाइए जिनमें बिक्री की संख्या औसत से अधिक है,"SELECT clothing_type, COUNT(*) AS num_sales FROM zudio_sales GROUP BY clothing_type HAVING COUNT(*) > (SELECT AVG(t) FROM (SELECT COUNT(*) AS t FROM zudio_sales GROUP BY clothing_type)) ORDER BY num_sales DESC;","-- Interpreted as: Show clothing types with sales count above average
+SELECT clothing_type
+FROM zudio_sales
+GROUP BY clothing_type
+HAVING COUNT(*) > (
+    SELECT AVG(cnt)
+    FROM (
+        SELECT COUNT(*) AS cnt
+        FROM zudio_sales
+        GROUP BY clothing_type
+    )
+);","6 rows: [('Dresses', 748.0), ('Jackets', 735.0), ('Pants', 721.0)]","6 rows: [('Dresses',), ('Jackets',), ('Pants',)]",groq,openai/gpt-oss-120b
+HI,agg_two_filters,medium,I046,False,True,True,True,,जूते के लिए नवंबर महीने में बिकी हुई कुल मात्रा क्या है?,SELECT SUM(quantity) AS total_quantity FROM zudio_sales WHERE clothing_type = 'Shoes' AND month = 'November';,"-- Interpreted as: total quantity of Shoes sold in November
+SELECT SUM(quantity) AS total_quantity
+FROM zudio_sales
+WHERE clothing_type = 'Shoes' AND month = 'November';","1 rows: [(308.0,)]","1 rows: [(308.0,)]",groq,openai/gpt-oss-120b
+HI,group_by,medium,I058,False,True,True,True,,क्षेत्र के अनुसार प्रति बिक्री औसत मुनाफ़ा दिखाइए,"SELECT r.region, ROUND(AVG(sales_profit),2) AS avg_profit FROM zudio_sales s JOIN state_regions r ON s.state = r.state GROUP BY r.region ORDER BY r.region;","-- Interpreted as: Show average profit per sale by region
+SELECT
+    sr.region,
+    AVG(z.sales_profit) AS avg_profit_per_sale
+FROM zudio_sales z
+JOIN state_regions sr ON z.state = sr.state
+GROUP BY sr.region;","4 rows: [('East', 3301.75), ('North', 3144.07), ('South', 3179.41)]","4 rows: [('East', 3301.75), ('North', 3144.07), ('South', 3179.41)]",groq,openai/gpt-oss-120b
+HI,compare_two,hard,I034,False,True,True,True,,कर्नाटक और राजस्थान में बिक्री की संख्या की तुलना कीजिए,"SELECT state, COUNT(*) AS num_sales FROM zudio_sales WHERE state IN ('Karnataka', 'Rajasthan') GROUP BY state ORDER BY state;","-- Interpreted as: Compare number of sales between Karnataka and Rajasthan
+SELECT state, COUNT(*) AS number_of_sales
+FROM zudio_sales
+WHERE state IN ('Karnataka', 'Rajasthan')
+GROUP BY state;","2 rows: [('Karnataka', 963.0), ('Rajasthan', 1013.0)]","2 rows: [('Karnataka', 963.0), ('Rajasthan', 1013.0)]",groq,openai/gpt-oss-120b
+HI,date_range,hard,I026,False,True,True,True,,जून से सितंबर तक की अवधि में कुल राजस्व दिखाइए,SELECT SUM(revenue) AS total_revenue FROM zudio_sales WHERE order_date >= '2024-06-01' AND order_date < '2024-10-01';,"-- Interpreted as: total revenue from June to September
+SELECT SUM(revenue) AS total_revenue
+FROM zudio_sales
+WHERE month IN ('June', 'July', 'August', 'September');","1 rows: [(22182786.0,)]","1 rows: [(22182786.0,)]",groq,openai/gpt-oss-120b
+HI,which_extreme,hard,I009,False,False,False,False,WRONG_RESULT,महिला श्रेणी में सबसे कम कुल मुनाफ़ा वाला स्टोर नंबर कौन सा है?,"SELECT store_number, SUM(sales_profit) AS total_profit FROM zudio_sales WHERE category = 'Women' GROUP BY store_number ORDER BY total_profit ASC, store_number LIMIT 1;","-- Interpreted as: Find the store number with the lowest total profit for the Women category
+SELECT store_number
+FROM zudio_sales
+WHERE category = 'Women'
+GROUP BY store_number
+ORDER BY SUM(sales_profit) ASC
+LIMIT 1;","1 rows: [(81.0, 41261.6)]","1 rows: [(81.0,)]",groq,openai/gpt-oss-120b
+HI,date_single,medium,I007,True,True,True,True,,22 जनवरी 2024 को बिकी हुई कुल मात्रा बताइए,SELECT SUM(quantity) AS total_quantity FROM zudio_sales WHERE order_date = '2024-01-22';,"-- Interpreted as: total quantity sold on 22 January 2024
+SELECT SUM(quantity) AS total_quantity
+FROM zudio_sales
+WHERE order_date = '2024-01-22';","1 rows: [(89.0,)]","1 rows: [(89.0,)]",groq,openai/gpt-oss-120b
+HI,group_by_filter,medium,I056,False,True,True,False,,पुरुष श्रेणी में महीने के अनुसार बिकी हुई कुल मात्रा,"SELECT month, SUM(quantity) AS total_quantity FROM zudio_sales WHERE category = 'Men' GROUP BY month ORDER BY MIN(order_date);","-- Interpreted as: total quantity sold per month for Men category
+SELECT month, SUM(quantity) AS total_quantity
+FROM zudio_sales
+WHERE category = 'Men'
+GROUP BY month;","12 rows: [('April', 1042.0), ('August', 1008.0), ('December', 134.0)]","12 rows: [('April', 1042.0), ('August', 1008.0), ('December', 134.0)]",groq,openai/gpt-oss-120b
+HI,top_n,medium,I054,False,True,True,True,,बताइए कि कुल राजस्व के आधार पर शीर्ष 5 शहर कौन से हैं,"SELECT city, SUM(revenue) AS total_revenue FROM zudio_sales GROUP BY city ORDER BY total_revenue DESC, city LIMIT 5;","-- Interpreted as: List the top 5 cities by total revenue
+SELECT city, SUM(revenue) AS total_revenue
+FROM zudio_sales
+GROUP BY city
+ORDER BY total_revenue DESC
+LIMIT 5;","5 rows: [('Bhopal', 1645597.0), ('Jalna', 1719676.0), ('Jammu', 1664596.0)]","5 rows: [('Bhopal', 1645597.0), ('Jalna', 1719676.0), ('Jammu', 1664596.0)]",groq,openai/gpt-oss-120b
+HI,having,hard,I017,False,True,True,False,,630000 से ज़्यादा कुल राजस्व वाले स्टोर कौन से हैं?,"SELECT store_number, SUM(revenue) AS total_revenue FROM zudio_sales GROUP BY store_number HAVING SUM(revenue) > 630000 ORDER BY total_revenue DESC;","-- Interpreted as: List store numbers with total revenue exceeding 630000
+SELECT store_number, SUM(revenue) AS total_revenue
+FROM zudio_sales
+GROUP BY store_number
+HAVING SUM(revenue) > 630000;","49 rows: [(10.0, 650049.0), (100.0, 694075.0), (12.0, 654376.0)]","49 rows: [(10.0, 650049.0), (100.0, 694075.0), (12.0, 654376.0)]",groq,openai/gpt-oss-120b
+HI,date_single,medium,I013,True,True,True,True,,12 जून 2024 को कुल मुनाफ़ा बताइए,SELECT SUM(sales_profit) AS total_profit FROM zudio_sales WHERE order_date = '2024-06-12';,"-- Interpreted as: total profit for 12 June 2024
+SELECT SUM(sales_profit) AS total_profit
+FROM zudio_sales
+WHERE order_date = '2024-06-12';","1 rows: [(71797.2,)]","1 rows: [(71797.2,)]",groq,openai/gpt-oss-120b
+HI,group_by_filter,medium,I018,False,True,True,True,,सीसीटीवी वाले स्टोर्स में स्टोर के प्रकार के अनुसार कुल मुनाफ़ा,"SELECT store_type, SUM(sales_profit) AS total_profit FROM zudio_sales WHERE security_features LIKE '%CCTV%' GROUP BY store_type ORDER BY 1;","-- Interpreted as: total profit by store type for stores that have CCTV
+SELECT
+    store_type,
+    SUM(sales_profit) AS total_profit
+FROM zudio_sales
+WHERE security_features LIKE '%CCTV%'
+GROUP BY store_type;","2 rows: [('Owned', 6128679.2), ('Rented', 6193822.4)]","2 rows: [('Owned', 6128679.2), ('Rented', 6193822.4)]",groq,openai/gpt-oss-120b
+HI,top_n,medium,I037,False,True,True,True,,बिक्री की संख्या के हिसाब से शीर्ष 3 शहर दिखाइए,"SELECT city, COUNT(*) AS num_sales FROM zudio_sales GROUP BY city ORDER BY num_sales DESC, city LIMIT 3;","-- Interpreted as: Show the top 3 cities by number of sales
+SELECT city, COUNT(*) AS sales_count
+FROM zudio_sales
+GROUP BY city
+ORDER BY COUNT(*) DESC
+LIMIT 3;","3 rows: [('Kolkata', 210.0), ('Mysuru', 207.0), ('New Delhi', 205.0)]","3 rows: [('Kolkata', 210.0), ('Mysuru', 207.0), ('New Delhi', 205.0)]",groq,openai/gpt-oss-120b
+HI,date_range,hard,I026,False,True,True,True,,जून से सितंबर के बीच कुल राजस्व क्या रहा?,SELECT SUM(revenue) AS total_revenue FROM zudio_sales WHERE order_date >= '2024-06-01' AND order_date < '2024-10-01';,"-- Interpreted as: total revenue from June through September
+SELECT SUM(revenue) AS total_revenue
+FROM zudio_sales
+WHERE month IN ('June', 'July', 'August', 'September');","1 rows: [(22182786.0,)]","1 rows: [(22182786.0,)]",groq,openai/gpt-oss-120b
+HI,top_sales_list,medium,I033,False,False,False,False,WRONG_RESULT,गुजरात में राजस्व के आधार पर शीर्ष 5 बिक्री सूचीबद्ध कीजिए,"SELECT sale_id, order_date, state, city, clothing_type, revenue FROM zudio_sales WHERE state = 'Gujarat' ORDER BY revenue DESC, sale_id LIMIT 5;","-- Interpreted as: List the top 5 sales rows in Gujarat ordered by revenue descending
+SELECT sale_id, revenue
+FROM zudio_sales
+WHERE state = 'Gujarat'
+ORDER BY revenue DESC
+LIMIT 5;","5 rows: [(2077.0, '2024-04-21', 'Gujarat', 'Patna', 'Hoodies', 23440.0), (298.0, '2024-11-04', 'Gujarat', 'Nagpur', 'Skirts', 23808.0), (3946.0, '2024-06-12', 'Gujarat', 'Lucknow', 'Dresses', 23992.0)]","5 rows: [(2077.0, 23440.0), (298.0, 23808.0), (3946.0, 23992.0)]",groq,openai/gpt-oss-120b
+HI,agg_two_filters,medium,I046,False,True,True,True,,मुझे जूते के लिए नवंबर महीने में बिकी हुई कुल मात्रा देखना है,SELECT SUM(quantity) AS total_quantity FROM zudio_sales WHERE clothing_type = 'Shoes' AND month = 'November';,"-- Interpreted as: total quantity of shoes sold in November
+SELECT SUM(quantity) AS total_quantity
+FROM zudio_sales
+WHERE clothing_type = 'Shoes' AND month = 'November';","1 rows: [(308.0,)]","1 rows: [(308.0,)]",groq,openai/gpt-oss-120b
+HI,group_by,medium,I079,False,True,True,False,,महीने के अनुसार बिक्री की संख्या,"SELECT month, COUNT(*) AS num_sales FROM zudio_sales GROUP BY month ORDER BY MIN(order_date);","-- Interpreted as: number of sales per month
+SELECT month, COUNT(*) AS number_of_sales
+FROM zudio_sales
+GROUP BY month;","12 rows: [('April', 719.0), ('August', 724.0), ('December', 84.0)]","12 rows: [('April', 719.0), ('August', 724.0), ('December', 84.0)]",groq,openai/gpt-oss-120b
+HI,group_by,medium,I055,False,True,True,True,,औसत कीमत को राज्य के अनुसार अलग-अलग बताइए,"SELECT state, ROUND(AVG(price),2) AS avg_price FROM zudio_sales GROUP BY state ORDER BY 1;","-- Interpreted as: average price per state
+SELECT state, AVG(price) AS average_price
+FROM zudio_sales
+GROUP BY state;","8 rows: [('Delhi', 1739.81), ('Gujarat', 1747.85), ('Karnataka', 1754.58)]","8 rows: [('Delhi', 1739.81), ('Gujarat', 1747.85), ('Karnataka', 1754.58)]",groq,openai/gpt-oss-120b
+HI,group_by,medium,I065,False,True,True,True,,औसत कीमत को कपड़ों के प्रकार के अनुसार अलग-अलग बताइए,"SELECT clothing_type, ROUND(AVG(price),2) AS avg_price FROM zudio_sales GROUP BY clothing_type ORDER BY 1;","-- Interpreted as: Provide average price per clothing type
+SELECT clothing_type, AVG(price) AS average_price
+FROM zudio_sales
+GROUP BY clothing_type;","11 rows: [('Dresses', 1765.35), ('Hoodies', 1725.46), ('Jackets', 1752.83)]","11 rows: [('Dresses', 1765.35), ('Hoodies', 1725.46), ('Jackets', 1752.83)]",groq,openai/gpt-oss-120b
+HI,top_n,medium,I021,False,True,True,True,,कुल मुनाफ़ा के अनुसार शीर्ष 3 स्टोर,"SELECT store_number, SUM(sales_profit) AS total_profit FROM zudio_sales GROUP BY store_number ORDER BY total_profit DESC, store_number LIMIT 3;","-- Interpreted as: top 3 stores by total profit
+SELECT
+    store_number,
+    SUM(sales_profit) AS total_profit
+FROM zudio_sales
+GROUP BY store_number
+ORDER BY total_profit DESC
+LIMIT 3;","3 rows: [(13.0, 341113.2), (43.0, 335674.8), (68.0, 346195.6)]","3 rows: [(13.0, 341113.2), (43.0, 335674.8), (68.0, 346195.6)]",groq,openai/gpt-oss-120b
+HI,top_n,medium,I004,False,True,True,True,,बताइए कि बिक्री की संख्या के आधार पर शीर्ष 5 महीने कौन से हैं,"SELECT month, COUNT(*) AS num_sales FROM zudio_sales GROUP BY month ORDER BY num_sales DESC, month LIMIT 5;","-- Interpreted as: Retrieve the top 5 months by number of sales (count)
+SELECT month, COUNT(*) AS sales_count
+FROM zudio_sales
+GROUP BY month
+ORDER BY COUNT(*) DESC
+LIMIT 5;","5 rows: [('August', 724.0), ('March', 733.0), ('May', 721.0)]","5 rows: [('August', 724.0), ('March', 733.0), ('May', 721.0)]",groq,openai/gpt-oss-120b
+HI,top_n,medium,I004,False,True,True,True,,बिक्री की संख्या के अनुसार शीर्ष 5 महीने,"SELECT month, COUNT(*) AS num_sales FROM zudio_sales GROUP BY month ORDER BY num_sales DESC, month LIMIT 5;","-- Interpreted as: top 5 months by number of sales
+SELECT month, COUNT(*) AS sales_count
+FROM zudio_sales
+GROUP BY month
+ORDER BY COUNT(*) DESC
+LIMIT 5;","5 rows: [('August', 724.0), ('March', 733.0), ('May', 721.0)]","5 rows: [('August', 724.0), ('March', 733.0), ('May', 721.0)]",groq,openai/gpt-oss-120b
+HI,group_by,medium,I055,False,True,True,True,,राज्य के अनुसार औसत कीमत,"SELECT state, ROUND(AVG(price),2) AS avg_price FROM zudio_sales GROUP BY state ORDER BY 1;","-- Interpreted as: average price per state
+SELECT state, AVG(price) AS average_price
+FROM zudio_sales
+GROUP BY state;","8 rows: [('Delhi', 1739.81), ('Gujarat', 1747.85), ('Karnataka', 1754.58)]","8 rows: [('Delhi', 1739.81), ('Gujarat', 1747.85), ('Karnataka', 1754.58)]",groq,openai/gpt-oss-120b
+HI,which_extreme,hard,I052,False,True,True,True,,स्वामित्व वाले स्टोर्स में किस शहर में सबसे कम बिक्री की संख्या है?,"SELECT city, COUNT(*) AS num_sales FROM zudio_sales WHERE store_type = 'Owned' GROUP BY city ORDER BY num_sales ASC, city LIMIT 1;","-- Interpreted as: Find the city with the lowest number of sales among owned stores
+SELECT city, COUNT(*) AS sales_count
+FROM zudio_sales
+WHERE store_type = 'Owned'
+GROUP BY city
+ORDER BY COUNT(*) ASC
+LIMIT 1;","1 rows: [('Pondicherry', 76.0)]","1 rows: [('Pondicherry', 76.0)]",groq,openai/gpt-oss-120b
+HI,agg_two_filters,medium,I030,False,True,True,True,,उत्तर प्रदेश में जून महीने में कुल राजस्व बताइए,SELECT SUM(revenue) AS total_revenue FROM zudio_sales WHERE state = 'Uttar Pradesh' AND month = 'June';,"-- Interpreted as: total revenue for Uttar Pradesh in June
+SELECT SUM(revenue) AS total_revenue
+FROM zudio_sales
+WHERE state = 'Uttar Pradesh' AND month = 'June';","1 rows: [(691407.0,)]","1 rows: [(691407.0,)]",groq,openai/gpt-oss-120b
+HI,group_by_filter,medium,I016,False,True,True,True,,कर्नाटक में औसत कीमत को स्टोर के प्रकार के अनुसार अलग-अलग बताइए,"SELECT store_type, ROUND(AVG(price),2) AS avg_price FROM zudio_sales WHERE state = 'Karnataka' GROUP BY store_type ORDER BY 1;","-- Interpreted as: Provide average price per store type for Karnataka
+SELECT store_type, AVG(price) AS average_price
+FROM zudio_sales
+WHERE state = 'Karnataka'
+GROUP BY store_type;","2 rows: [('Owned', 1735.06), ('Rented', 1772.51)]","2 rows: [('Owned', 1735.06), ('Rented', 1772.51)]",groq,openai/gpt-oss-120b
+HI,count_distinct,medium,I032,False,True,True,True,,फ़रवरी महीने में बिक्री दर्ज करने वाले स्टोर गिनिए,SELECT COUNT(DISTINCT store_number) AS num_store_number FROM zudio_sales WHERE month = 'February';,"-- Interpreted as: Count distinct stores that recorded sales in February
+SELECT COUNT(DISTINCT store_number) AS store_count
+FROM zudio_sales
+WHERE month = 'February';","1 rows: [(99.0,)]","1 rows: [(99.0,)]",groq,openai/gpt-oss-120b
+HI,group_by_filter,medium,I072,False,True,True,False,,जींस के लिए महीने के अनुसार कुल मुनाफ़ा दिखाइए,"SELECT month, SUM(sales_profit) AS total_profit FROM zudio_sales WHERE clothing_type = 'Jeans' GROUP BY month ORDER BY MIN(order_date);","-- Interpreted as: Show total profit per month for Jeans
+SELECT month, SUM(sales_profit) AS total_profit
+FROM zudio_sales
+WHERE clothing_type = 'Jeans'
+GROUP BY month;","12 rows: [('April', 188684.0), ('August', 192068.8), ('December', 25007.2)]","12 rows: [('April', 188684.0), ('August', 192068.8), ('December', 25007.2)]",groq,openai/gpt-oss-120b
+HI,count_distinct,medium,I006,False,True,True,True,,अप्रैल महीने में बिक्री वाले स्टोर की संख्या बताइए,SELECT COUNT(DISTINCT store_number) AS num_store_number FROM zudio_sales WHERE month = 'April';,"-- Interpreted as: count distinct stores with sales in April
+SELECT COUNT(DISTINCT store_number) AS store_count
+FROM zudio_sales
+WHERE month = 'April';","1 rows: [(100.0,)]","1 rows: [(100.0,)]",groq,openai/gpt-oss-120b
+HI,price_filter,medium,I027,True,True,True,True,,"जुलाई महीने में जहाँ कीमत 1500 रुपये से अधिक है, उन बिक्री को गिनिए",SELECT COUNT(*) AS num_sales FROM zudio_sales WHERE price > 1500 AND month = 'July';,"-- Interpreted as: Count the sales rows in July where the price exceeds 1500 INR
+SELECT COUNT(*) AS sales_count
+FROM zudio_sales
+WHERE month = 'July' AND price > 1500;","1 rows: [(422.0,)]","1 rows: [(422.0,)]",groq,openai/gpt-oss-120b
+HI,qty_filter,medium,I076,False,True,True,True,,महिला श्रेणी में कम से कम 7 मात्रा की बिक्री की संख्या बताइए,SELECT COUNT(*) AS num_sales FROM zudio_sales WHERE quantity >= 7 AND category = 'Women';,"-- Interpreted as: Count the number of sales in Women category with quantity at least 7
+SELECT COUNT(*) AS sales_count
+FROM zudio_sales
+WHERE category = 'Women' AND quantity >= 7;","1 rows: [(663.0,)]","1 rows: [(663.0,)]",groq,openai/gpt-oss-120b
+HI,agg_all,easy,I064,False,True,True,True,,बिकी हुई कुल मात्रा क्या है?,SELECT SUM(quantity) AS total_quantity FROM zudio_sales;,"-- Interpreted as: total quantity sold across all records
+SELECT SUM(quantity) AS total_quantity FROM zudio_sales;","1 rows: [(35699.0,)]","1 rows: [(35699.0,)]",groq,openai/gpt-oss-120b
+HI,agg_filter,easy,I039,False,True,True,True,,गुजरात में कुल राजस्व क्या है?,SELECT SUM(revenue) AS total_revenue FROM zudio_sales WHERE state = 'Gujarat';,"-- Interpreted as: total revenue for the state of Gujarat
+SELECT SUM(revenue) AS total_revenue
+FROM zudio_sales
+WHERE state = 'Gujarat';","1 rows: [(7626302.0,)]","1 rows: [(7626302.0,)]",groq,openai/gpt-oss-120b
+HI,qty_filter,medium,I076,False,True,True,True,,महिला श्रेणी में 7 या उससे ज़्यादा मात्रा वाली कितनी बिक्री हुई?,SELECT COUNT(*) AS num_sales FROM zudio_sales WHERE quantity >= 7 AND category = 'Women';,"-- Interpreted as: Count the number of sales rows in the Women category with quantity 7 or more
+SELECT COUNT(*) AS sales_count
+FROM zudio_sales
+WHERE category = 'Women' AND quantity >= 7;","1 rows: [(663.0,)]","1 rows: [(663.0,)]",groq,openai/gpt-oss-120b
+HI,top_n,medium,I037,False,True,True,True,,बिक्री की संख्या के अनुसार शीर्ष 3 शहर,"SELECT city, COUNT(*) AS num_sales FROM zudio_sales GROUP BY city ORDER BY num_sales DESC, city LIMIT 3;","-- Interpreted as: Top 3 cities by number of sales
+SELECT city, COUNT(*) AS sales_count
+FROM zudio_sales
+GROUP BY city
+ORDER BY COUNT(*) DESC
+LIMIT 3;","3 rows: [('Kolkata', 210.0), ('Mysuru', 207.0), ('New Delhi', 205.0)]","3 rows: [('Kolkata', 210.0), ('Mysuru', 207.0), ('New Delhi', 205.0)]",groq,openai/gpt-oss-120b
+HI,agg_filter,easy,I023,True,True,True,True,,चेन्नई में औसत कीमत क्या है?,"SELECT ROUND(AVG(price),2) AS avg_price FROM zudio_sales WHERE city = 'Chennai';","-- Interpreted as: average price in Chennai
+SELECT AVG(price) AS average_price
+FROM zudio_sales
+WHERE city = 'Chennai';","1 rows: [(1711.33,)]","1 rows: [(1711.33,)]",groq,openai/gpt-oss-120b
+ML,count_distinct,medium,I006,False,True,True,True,,ഏപ്രിൽ മാസത്തിലെ വിൽപ്പന നടന്ന വ്യത്യസ്ത സ്റ്റോറുകൾ എത്രയാണ്?,SELECT COUNT(DISTINCT store_number) AS num_store_number FROM zudio_sales WHERE month = 'April';,"-- Interpreted as: Count distinct stores with sales in April
+SELECT COUNT(DISTINCT store_number) AS distinct_store_count
+FROM zudio_sales
+WHERE month = 'April';","1 rows: [(100.0,)]","1 rows: [(100.0,)]",groq,openai/gpt-oss-120b
+ML,group_by,medium,I055,False,True,True,True,,ശരാശരി വില സംസ്ഥാനം തിരിച്ച് വേർതിരിച്ച് പറയാമോ?,"SELECT state, ROUND(AVG(price),2) AS avg_price FROM zudio_sales GROUP BY state ORDER BY 1;","-- Interpreted as: average price per state
+SELECT state, AVG(price) AS average_price
+FROM zudio_sales
+GROUP BY state;","8 rows: [('Delhi', 1739.81), ('Gujarat', 1747.85), ('Karnataka', 1754.58)]","8 rows: [('Delhi', 1739.81), ('Gujarat', 1747.85), ('Karnataka', 1754.58)]",groq,openai/gpt-oss-120b
+ML,above_average,hard,I008,False,True,True,False,,മൊത്തം ലാഭം ശരാശരിയെക്കാൾ കൂടുതലായ വസ്ത്ര ഇനങ്ങൾ കാണിക്കൂ,"SELECT clothing_type, SUM(sales_profit) AS total_profit FROM zudio_sales GROUP BY clothing_type HAVING SUM(sales_profit) > (SELECT AVG(t) FROM (SELECT SUM(sales_profit) AS t FROM zudio_sales GROUP BY clothing_type)) ORDER BY total_profit DESC;","-- Interpreted as: List clothing types whose total profit exceeds the average total profit across all clothing types
+SELECT
+    clothing_type,
+    SUM(sales_profit) AS total_profit
+FROM zudio_sales
+GROUP BY clothing_type
+HAVING SUM(sales_profit) > (
+    SELECT AVG(t) FROM (
+        SELECT SUM(sales_profit) AS t
+        FROM zudio_sales
+        GROUP BY clothing_type
+    )
+);","8 rows: [('Dresses', 2373512.4), ('Hoodies', 2289815.2), ('Jackets', 2304795.6)]","8 rows: [('Dresses', 2373512.4), ('Hoodies', 2289815.2), ('Jackets', 2304795.6)]",groq,openai/gpt-oss-120b
+ML,agg_filter,easy,I039,False,True,True,True,,ഗുജറാത്തിലെ മൊത്തം വരുമാനം എത്രയാണ്?,SELECT SUM(revenue) AS total_revenue FROM zudio_sales WHERE state = 'Gujarat';,"-- Interpreted as: total revenue for Gujarat
+SELECT SUM(revenue) AS total_revenue
+FROM zudio_sales
+WHERE state = 'Gujarat';","1 rows: [(7626302.0,)]","1 rows: [(7626302.0,)]",groq,openai/gpt-oss-120b
+ML,agg_two_filters,medium,I046,False,True,True,True,,ഷൂസ് ഇനത്തിലെ നവംബർ മാസത്തിലെ വിറ്റ ആകെ എണ്ണം പറയൂ,SELECT SUM(quantity) AS total_quantity FROM zudio_sales WHERE clothing_type = 'Shoes' AND month = 'November';,"-- Interpreted as: total shoes sold in November
+SELECT SUM(quantity) AS total_quantity
+FROM zudio_sales
+WHERE clothing_type = 'Shoes' AND month = 'November';","1 rows: [(308.0,)]","1 rows: [(308.0,)]",groq,openai/gpt-oss-120b
+ML,price_filter,medium,I011,True,False,False,False,WRONG_RESULT,ഷർട്ട് ഇനത്തിലെ 2000 രൂപയ്ക്ക് മുകളിലുള്ള വിൽപ്പനകളുടെ എണ്ണം പറയൂ,SELECT COUNT(*) AS num_sales FROM zudio_sales WHERE price > 2000 AND clothing_type = 'Shirts';,"-- Interpreted as: Count of shirt sales with revenue greater than 2000 INR
+SELECT COUNT(*) AS number_of_sales
+FROM zudio_sales
+WHERE clothing_type = 'Shirts' AND revenue > 2000;","1 rows: [(305.0,)]","1 rows: [(645.0,)]",groq,openai/gpt-oss-120b
+ML,above_average,hard,I049,False,False,False,False,WRONG_RESULT,ശരാശരിയെക്കാൾ കൂടുതൽ വിൽപ്പനകളുടെ എണ്ണം ഉള്ള വസ്ത്ര ഇനങ്ങൾ ഏതെല്ലാമാണ്?,"SELECT clothing_type, COUNT(*) AS num_sales FROM zudio_sales GROUP BY clothing_type HAVING COUNT(*) > (SELECT AVG(t) FROM (SELECT COUNT(*) AS t FROM zudio_sales GROUP BY clothing_type)) ORDER BY num_sales DESC;","-- Interpreted as: List clothing types with number of sales above average
+SELECT clothing_type
+FROM zudio_sales
+GROUP BY clothing_type
+HAVING COUNT(*) > (
+    SELECT AVG(cnt)
+    FROM (
+        SELECT COUNT(*) AS cnt
+        FROM zudio_sales
+        GROUP BY clothing_type
+    )
+);","6 rows: [('Dresses', 748.0), ('Jackets', 735.0), ('Pants', 721.0)]","6 rows: [('Dresses',), ('Jackets',), ('Pants',)]",groq,openai/gpt-oss-120b
+ML,above_average,hard,I008,False,False,False,False,WRONG_RESULT,ശരാശരിക്ക് മുകളിൽ മൊത്തം ലാഭം ഉള്ള വസ്ത്ര ഇനങ്ങൾ പറയൂ,"SELECT clothing_type, SUM(sales_profit) AS total_profit FROM zudio_sales GROUP BY clothing_type HAVING SUM(sales_profit) > (SELECT AVG(t) FROM (SELECT SUM(sales_profit) AS t FROM zudio_sales GROUP BY clothing_type)) ORDER BY total_profit DESC;","-- Interpreted as: List clothing types with total profit above the average
+SELECT clothing_type
+FROM zudio_sales
+GROUP BY clothing_type
+HAVING SUM(sales_profit) > (
+    SELECT AVG(t)
+    FROM (
+        SELECT SUM(sales_profit) AS t
+        FROM zudio_sales
+        GROUP BY clothing_type
+    )
+);","8 rows: [('Dresses', 2373512.4), ('Hoodies', 2289815.2), ('Jackets', 2304795.6)]","8 rows: [('Dresses',), ('Hoodies',), ('Jackets',)]",groq,openai/gpt-oss-120b
+ML,agg_filter,easy,I040,True,True,True,True,,പടിഞ്ഞാറൻ മേഖലയിലെ വിറ്റ ആകെ എണ്ണം കാണിക്കൂ,SELECT SUM(quantity) AS total_quantity FROM zudio_sales s JOIN state_regions r ON s.state = r.state WHERE r.region = 'West';,"-- Interpreted as: Show total quantity sold in the Western region
+SELECT SUM(quantity) AS total_quantity
+FROM zudio_sales zs
+JOIN state_regions sr ON zs.state = sr.state
+WHERE sr.region = 'West';","1 rows: [(8960.0,)]","1 rows: [(8960.0,)]",groq,openai/gpt-oss-120b
+ML,agg_all,easy,I014,False,True,True,True,,എല്ലാ സ്റ്റോറുകളിലെയും മൊത്തം ലാഭം കാണിക്കൂ,SELECT SUM(sales_profit) AS total_profit FROM zudio_sales;,"-- Interpreted as: Show total profit across all stores
+SELECT SUM(sales_profit) AS total_profit FROM zudio_sales;","1 rows: [(25045133.2,)]","1 rows: [(25045133.2,)]",groq,openai/gpt-oss-120b
+ML,agg_filter,easy,I005,True,True,True,True,,മഹാരാഷ്ട്രയിലെ ഒരു വിൽപ്പനയിലെ ശരാശരി ലാഭം കാണിക്കൂ,"SELECT ROUND(AVG(sales_profit),2) AS avg_profit FROM zudio_sales WHERE state = 'Maharashtra';","-- Interpreted as: Show average profit per sale for Maharashtra
+SELECT AVG(sales_profit) AS average_profit
+FROM zudio_sales
+WHERE state = 'Maharashtra';","1 rows: [(3168.91,)]","1 rows: [(3168.91,)]",groq,openai/gpt-oss-120b
+ML,compare_two,hard,I002,True,False,False,False,WRONG_RESULT,"ജൂൺ, ജൂലൈ എന്നീ മാസങ്ങളിൽ ഏതിലാണ് വിറ്റ ആകെ എണ്ണം കൂടുതൽ?","SELECT month, SUM(quantity) AS total_quantity FROM zudio_sales WHERE month IN ('June', 'July') GROUP BY month ORDER BY MIN(order_date);","-- Interpreted as: Determine which month (June or July) had the higher total quantity sold
+SELECT month, SUM(quantity) AS total_quantity
+FROM zudio_sales
+WHERE month IN ('June','July')
+GROUP BY month
+ORDER BY total_quantity DESC
+LIMIT 1;","2 rows: [('July', 3195.0), ('June', 3144.0)]","1 rows: [('July', 3195.0)]",groq,openai/gpt-oss-120b
+ML,bottom_n,medium,I073,False,True,True,True,,വിൽപ്പനകളുടെ എണ്ണം അനുസരിച്ച് പിന്നിലുള്ള 3 സംസ്ഥാനങ്ങൾ ഏതെല്ലാമാണ്?,"SELECT state, COUNT(*) AS num_sales FROM zudio_sales GROUP BY state ORDER BY num_sales ASC, state LIMIT 3;","-- Interpreted as: Find the three states with the lowest number of sales
+SELECT state, COUNT(*) AS sales_count
+FROM zudio_sales
+GROUP BY state
+ORDER BY COUNT(*) ASC
+LIMIT 3;","3 rows: [('Karnataka', 963.0), ('Maharashtra', 975.0), ('Tamil Nadu', 962.0)]","3 rows: [('Karnataka', 963.0), ('Maharashtra', 975.0), ('Tamil Nadu', 962.0)]",groq,openai/gpt-oss-120b
+ML,count_distinct,medium,I006,False,True,True,True,,ഏപ്രിൽ മാസത്തിലെ വിൽപ്പന നടന്ന സ്റ്റോറുകൾ എത്രയുണ്ട്?,SELECT COUNT(DISTINCT store_number) AS num_store_number FROM zudio_sales WHERE month = 'April';,"-- Interpreted as: Count distinct stores that recorded sales in April
+SELECT COUNT(DISTINCT store_number) AS store_count
+FROM zudio_sales
+WHERE month = 'April';","1 rows: [(100.0,)]","1 rows: [(100.0,)]",groq,openai/gpt-oss-120b
+ML,qty_filter,medium,I076,False,True,True,True,,സ്ത്രീകളുടെ വിഭാഗത്തിലെ 7 അല്ലെങ്കിൽ അതിൽ കൂടുതൽ എണ്ണമുള്ള എത്ര വിൽപ്പനകളുണ്ട്?,SELECT COUNT(*) AS num_sales FROM zudio_sales WHERE quantity >= 7 AND category = 'Women';,"-- Interpreted as: Count sales in Women category with quantity >= 7
+SELECT COUNT(*) AS number_of_sales
+FROM zudio_sales
+WHERE category = 'Women' AND quantity >= 7;","1 rows: [(663.0,)]","1 rows: [(663.0,)]",groq,openai/gpt-oss-120b
+ML,group_by_filter,medium,I044,False,True,True,True,,ടി-ഷർട്ട് ഇനത്തിലെ വിറ്റ ആകെ എണ്ണം സംസ്ഥാനം തിരിച്ച് വേർതിരിച്ച് പറയാമോ?,"SELECT state, SUM(quantity) AS total_quantity FROM zudio_sales WHERE clothing_type = 'T-shirts' GROUP BY state ORDER BY 1;","-- Interpreted as: total quantity of T‑shirts sold, grouped by state
+SELECT state, SUM(quantity) AS total_quantity
+FROM zudio_sales
+WHERE clothing_type = 'T-shirts'
+GROUP BY state;","8 rows: [('Delhi', 432.0), ('Gujarat', 378.0), ('Karnataka', 343.0)]","8 rows: [('Delhi', 432.0), ('Gujarat', 378.0), ('Karnataka', 343.0)]",groq,openai/gpt-oss-120b
+ML,agg_filter,easy,I001,False,True,True,True,,പാർക്കിംഗ് സൗകര്യമുള്ള സ്റ്റോറുകളിലെ മൊത്തം ലാഭം പറയൂ,SELECT SUM(sales_profit) AS total_profit FROM zudio_sales WHERE parking_availability = 'Available';,"-- Interpreted as: total profit for stores that have parking available
+SELECT SUM(sales_profit) AS total_profit
+FROM zudio_sales
+WHERE parking_availability = 'Available';","1 rows: [(12661152.8,)]","1 rows: [(12661152.8,)]",groq,openai/gpt-oss-120b
+ML,group_by_filter,medium,I072,False,True,True,False,,ജീൻസ് ഇനത്തിലെ മാസം തിരിച്ച് മൊത്തം ലാഭം കാണിക്കൂ,"SELECT month, SUM(sales_profit) AS total_profit FROM zudio_sales WHERE clothing_type = 'Jeans' GROUP BY month ORDER BY MIN(order_date);","-- Interpreted as: Show total profit for Jeans, broken down by month
+SELECT month, SUM(sales_profit) AS total_profit
+FROM zudio_sales
+WHERE clothing_type = 'Jeans'
+GROUP BY month;","12 rows: [('April', 188684.0), ('August', 192068.8), ('December', 25007.2)]","12 rows: [('April', 188684.0), ('August', 192068.8), ('December', 25007.2)]",groq,openai/gpt-oss-120b
+ML,agg_filter,easy,I023,True,True,True,True,,ചെന്നൈയിലെ ശരാശരി വില പറയൂ,"SELECT ROUND(AVG(price),2) AS avg_price FROM zudio_sales WHERE city = 'Chennai';","-- Interpreted as: average unit price for sales in Chennai
+SELECT AVG(price) AS average_price
+FROM zudio_sales
+WHERE city = 'Chennai';","1 rows: [(1711.33,)]","1 rows: [(1711.33,)]",groq,openai/gpt-oss-120b
+ML,agg_filter,easy,I005,True,True,True,True,,മഹാരാഷ്ട്രയിലെ ഒരു വിൽപ്പനയിലെ ശരാശരി ലാഭം പറയൂ,"SELECT ROUND(AVG(sales_profit),2) AS avg_profit FROM zudio_sales WHERE state = 'Maharashtra';","-- Interpreted as: average profit per sale in Maharashtra
+SELECT AVG(sales_profit) AS average_profit
+FROM zudio_sales
+WHERE state = 'Maharashtra';","1 rows: [(3168.91,)]","1 rows: [(3168.91,)]",groq,openai/gpt-oss-120b
+ML,agg_filter,easy,I048,False,True,True,True,,സ്വന്തം സ്റ്റോറുകളിലെ ഒരു വിൽപ്പനയിലെ ശരാശരി ലാഭം പറയൂ,"SELECT ROUND(AVG(sales_profit),2) AS avg_profit FROM zudio_sales WHERE store_type = 'Owned';","-- Interpreted as: average profit per sale for owned stores
+SELECT AVG(sales_profit) AS average_profit_per_sale
+FROM zudio_sales
+WHERE store_type = 'Owned';","1 rows: [(3178.14,)]","1 rows: [(3178.14,)]",groq,openai/gpt-oss-120b
+ML,agg_two_filters,medium,I042,False,True,True,True,,സിസിടിവി ഉള്ള സ്റ്റോറുകളിലെ സെപ്റ്റംബർ മാസത്തിലെ മൊത്തം വരുമാനം കാണിക്കൂ,SELECT SUM(revenue) AS total_revenue FROM zudio_sales WHERE security_features LIKE '%CCTV%' AND month = 'September';,"-- Interpreted as: Show total revenue for stores with CCTV in September
+SELECT SUM(revenue) AS total_revenue
+FROM zudio_sales
+WHERE month = 'September'
+  AND security_features LIKE '%CCTV%';","1 rows: [(2738854.0,)]","1 rows: [(2738854.0,)]",groq,openai/gpt-oss-120b
+ML,top_n,medium,I004,False,True,True,True,,വിൽപ്പനകളുടെ എണ്ണം അനുസരിച്ച് മുന്നിലുള്ള 5 മാസങ്ങൾ ഏതെല്ലാമാണ്?,"SELECT month, COUNT(*) AS num_sales FROM zudio_sales GROUP BY month ORDER BY num_sales DESC, month LIMIT 5;","-- Interpreted as: Top 5 months by number of sales (count)
+SELECT month, COUNT(*) AS sales_count
+FROM zudio_sales
+GROUP BY month
+ORDER BY COUNT(*) DESC
+LIMIT 5;","5 rows: [('August', 724.0), ('March', 733.0), ('May', 721.0)]","5 rows: [('August', 724.0), ('March', 733.0), ('May', 721.0)]",groq,openai/gpt-oss-120b
+ML,agg_filter,easy,I038,False,False,True,False,WRONG_RESULT (format only: relaxed match),കൊൽക്കത്തയിലെ ഏറ്റവും ഉയർന്ന വില പറയൂ,SELECT MAX(price) AS max_price FROM zudio_sales WHERE city = 'Kolkata';,"-- Interpreted as: Retrieve the highest unit price for sales in Kolkata
+SELECT city, MAX(price) AS max_price
+FROM zudio_sales
+WHERE city = 'Kolkata'
+GROUP BY city;","1 rows: [(2982.0,)]","1 rows: [('Kolkata', 2982.0)]",groq,openai/gpt-oss-120b
+ML,date_range,hard,I057,True,True,True,True,,മേയ് മുതൽ ഓഗസ്റ്റ് വരെയുള്ള കാലയളവിലെ വിൽപ്പനകളുടെ എണ്ണം കാണിക്കൂ,SELECT COUNT(*) AS num_sales FROM zudio_sales WHERE order_date >= '2024-05-01' AND order_date < '2024-09-01';,"-- Interpreted as: Show total number of sales between May and August
+SELECT COUNT(*) AS number_of_sales
+FROM zudio_sales
+WHERE month IN ('May', 'June', 'July', 'August');","1 rows: [(2837.0,)]","1 rows: [(2837.0,)]",groq,openai/gpt-oss-120b
+ML,having,hard,I019,False,False,False,False,WRONG_RESULT,മൊത്തം ലാഭം 2300000 കടന്ന മാസങ്ങൾ കാണിക്കൂ,"SELECT month, SUM(sales_profit) AS total_profit FROM zudio_sales GROUP BY month HAVING SUM(sales_profit) > 2300000 ORDER BY total_profit DESC;","-- Interpreted as: List months where total profit exceeds 2,300,000
+SELECT month
+FROM zudio_sales
+GROUP BY month
+HAVING SUM(sales_profit) > 2300000;","4 rows: [('August', 2318573.2), ('January', 2304772.4), ('November', 2312898.4)]","4 rows: [('August',), ('January',), ('November',)]",groq,openai/gpt-oss-120b
+ML,agg_filter,easy,I015,False,True,True,True,,ഡൽഹിയിലെ ഏറ്റവും ഉയർന്ന വില പറയൂ,SELECT MAX(price) AS max_price FROM zudio_sales WHERE state = 'Delhi';,"-- Interpreted as: Retrieve the highest unit price for sales in Delhi
+SELECT MAX(price) AS max_price
+FROM zudio_sales
+WHERE state = 'Delhi';","1 rows: [(2994.0,)]","1 rows: [(2994.0,)]",groq,openai/gpt-oss-120b
+ML,date_range,hard,I026,False,True,True,True,,ജൂൺ മുതൽ സെപ്റ്റംബർ വരെയുള്ള മൊത്തം വരുമാനം എത്രയാണ്?,SELECT SUM(revenue) AS total_revenue FROM zudio_sales WHERE order_date >= '2024-06-01' AND order_date < '2024-10-01';,"-- Interpreted as: total revenue from June to September
+SELECT SUM(revenue) AS total_revenue
+FROM zudio_sales
+WHERE month IN ('June', 'July', 'August', 'September');","1 rows: [(22182786.0,)]","1 rows: [(22182786.0,)]",groq,openai/gpt-oss-120b
+ML,top_n,medium,I021,False,True,True,True,,മൊത്തം ലാഭം അനുസരിച്ച് മുന്നിലുള്ള 3 സ്റ്റോറുകൾ കാണിക്കൂ,"SELECT store_number, SUM(sales_profit) AS total_profit FROM zudio_sales GROUP BY store_number ORDER BY total_profit DESC, store_number LIMIT 3;","-- Interpreted as: Show top 3 stores by total profit
+SELECT
+    store_number,
+    SUM(sales_profit) AS total_profit
+FROM zudio_sales
+GROUP BY store_number
+ORDER BY total_profit DESC
+LIMIT 3;","3 rows: [(13.0, 341113.2), (43.0, 335674.8), (68.0, 346195.6)]","3 rows: [(13.0, 341113.2), (43.0, 335674.8), (68.0, 346195.6)]",groq,openai/gpt-oss-120b
+ML,agg_filter,easy,I048,False,True,True,True,,സ്വന്തം സ്റ്റോറുകളിലെ ഒരു വിൽപ്പനയിലെ ശരാശരി ലാഭം കാണിക്കൂ,"SELECT ROUND(AVG(sales_profit),2) AS avg_profit FROM zudio_sales WHERE store_type = 'Owned';","-- Interpreted as: Show average profit per sale for owned stores
+SELECT AVG(sales_profit) AS average_profit_per_sale
+FROM zudio_sales
+WHERE store_type = 'Owned';","1 rows: [(3178.14,)]","1 rows: [(3178.14,)]",groq,openai/gpt-oss-120b
+ML,top_sales_list,medium,I124,False,False,False,False,WRONG_RESULT,തമിഴ്‌നാട്ടിലെ വരുമാനം അനുസരിച്ച് ഏറ്റവും വലിയ 3 വിൽപ്പനകൾ,"SELECT sale_id, order_date, state, city, clothing_type, revenue FROM zudio_sales WHERE state = 'Tamil Nadu' ORDER BY revenue DESC, sale_id LIMIT 3;","-- Interpreted as: Top 3 sales by revenue in Tamil Nadu
+SELECT sale_id, revenue
+FROM zudio_sales
+WHERE state = 'Tamil Nadu'
+ORDER BY revenue DESC
+LIMIT 3;","3 rows: [(252.0, '2024-08-23', 'Tamil Nadu', 'Kanpur', 'Sweaters', 23920.0), (6792.0, '2024-08-15', 'Tamil Nadu', 'Jalna', 'Shirts', 23592.0), (7577.0, '2024-05-24', 'Tamil Nadu', 'Ranchi', 'Dresses', 23896.0)]","3 rows: [(252.0, 23920.0), (6792.0, 23592.0), (7577.0, 23896.0)]",groq,openai/gpt-oss-120b
+ML,compare_two,hard,I034,False,False,False,False,WRONG_RESULT,"കർണാടക, രാജസ്ഥാൻ എന്നിവയിൽ ഏതിലാണ് വിൽപ്പനകളുടെ എണ്ണം കൂടുതൽ?","SELECT state, COUNT(*) AS num_sales FROM zudio_sales WHERE state IN ('Karnataka', 'Rajasthan') GROUP BY state ORDER BY state;","-- Interpreted as: Find which of Karnataka or Rajasthan has more sales count
+SELECT state, COUNT(*) AS sales_count
+FROM zudio_sales
+WHERE state IN ('Karnataka', 'Rajasthan')
+GROUP BY state
+ORDER BY COUNT(*) DESC
+LIMIT 1;","2 rows: [('Karnataka', 963.0), ('Rajasthan', 1013.0)]","1 rows: [('Rajasthan', 1013.0)]",groq,openai/gpt-oss-120b
+ML,qty_filter,medium,I010,True,True,True,True,,ജീൻസ് ഇനത്തിലെ 4 അല്ലെങ്കിൽ അതിൽ കൂടുതൽ എണ്ണമുള്ള എത്ര വിൽപ്പനകളുണ്ട്?,SELECT COUNT(*) AS num_sales FROM zudio_sales WHERE quantity >= 4 AND clothing_type = 'Jeans';,"-- Interpreted as: Count the number of sales lines for Jeans with quantity 4 or more
+SELECT COUNT(*) AS number_of_sales
+FROM zudio_sales
+WHERE clothing_type = 'Jeans' AND quantity >= 4;","1 rows: [(428.0,)]","1 rows: [(428.0,)]",groq,openai/gpt-oss-120b
+ML,agg_two_filters,medium,I003,False,False,False,False,WRONG_RESULT,അലാറം ഉള്ള സ്റ്റോറുകളിലെ ഇൻഡോറിലെ ശരാശരി വില എത്രയാണ്?,"SELECT ROUND(AVG(price),2) AS avg_price FROM zudio_sales WHERE security_features LIKE '%Alarm%' AND city = 'Indore';","-- Interpreted as: Compute the average unit price for stores that have an alarm security feature
+SELECT AVG(price) AS average_price
+FROM zudio_sales
+WHERE security_features LIKE '%Alarm%';","1 rows: [(1694.41,)]","1 rows: [(1749.34,)]",groq,openai/gpt-oss-120b
+ML,date_single,medium,I013,True,True,True,True,,2024 ജൂൺ 12-ന് മൊത്തം ലാഭം കാണിക്കൂ,SELECT SUM(sales_profit) AS total_profit FROM zudio_sales WHERE order_date = '2024-06-12';,"-- Interpreted as: total profit for June 12, 2024
+SELECT SUM(sales_profit) AS total_profit
+FROM zudio_sales
+WHERE order_date = '2024-06-12';","1 rows: [(71797.2,)]","1 rows: [(71797.2,)]",groq,openai/gpt-oss-120b
+ML,top_sales_list,medium,I033,False,False,False,False,WRONG_RESULT,ഗുജറാത്തിലെ ഏറ്റവും ഉയർന്ന വരുമാനമുള്ള 5 വിൽപ്പനകൾ കാണിക്കൂ,"SELECT sale_id, order_date, state, city, clothing_type, revenue FROM zudio_sales WHERE state = 'Gujarat' ORDER BY revenue DESC, sale_id LIMIT 5;","-- Interpreted as: Show the top 5 sales by revenue in Gujarat
+SELECT sale_id, revenue
+FROM zudio_sales
+WHERE state = 'Gujarat'
+ORDER BY revenue DESC
+LIMIT 5;","5 rows: [(2077.0, '2024-04-21', 'Gujarat', 'Patna', 'Hoodies', 23440.0), (298.0, '2024-11-04', 'Gujarat', 'Nagpur', 'Skirts', 23808.0), (3946.0, '2024-06-12', 'Gujarat', 'Lucknow', 'Dresses', 23992.0)]","5 rows: [(2077.0, 23440.0), (298.0, 23808.0), (3946.0, 23992.0)]",groq,openai/gpt-oss-120b
+ML,agg_filter,easy,I001,False,True,True,True,,പാർക്കിംഗ് സൗകര്യമുള്ള സ്റ്റോറുകളിലെ മൊത്തം ലാഭം എത്രയാണ്?,SELECT SUM(sales_profit) AS total_profit FROM zudio_sales WHERE parking_availability = 'Available';,"-- Interpreted as: total profit for stores that have parking available
+SELECT SUM(sales_profit) AS total_profit
+FROM zudio_sales
+WHERE parking_availability = 'Available';","1 rows: [(12661152.8,)]","1 rows: [(12661152.8,)]",groq,openai/gpt-oss-120b
+ML,date_single,medium,I007,True,True,True,True,,2024 ജനുവരി 22-ന് വിറ്റ ആകെ എണ്ണം പറയൂ,SELECT SUM(quantity) AS total_quantity FROM zudio_sales WHERE order_date = '2024-01-22';,"-- Interpreted as: total quantity sold on 2024-01-22
+SELECT SUM(quantity) AS total_quantity
+FROM zudio_sales
+WHERE order_date = '2024-01-22';","1 rows: [(89.0,)]","1 rows: [(89.0,)]",groq,openai/gpt-oss-120b
+ML,agg_two_filters,medium,I030,False,True,True,True,,ഉത്തർപ്രദേശിലെ ജൂൺ മാസത്തിലെ മൊത്തം വരുമാനം പറയൂ,SELECT SUM(revenue) AS total_revenue FROM zudio_sales WHERE state = 'Uttar Pradesh' AND month = 'June';,"-- Interpreted as: total revenue for Uttar Pradesh in June
+SELECT SUM(revenue) AS total_revenue
+FROM zudio_sales
+WHERE state = 'Uttar Pradesh' AND month = 'June';","1 rows: [(691407.0,)]","1 rows: [(691407.0,)]",groq,openai/gpt-oss-120b
+ML,top_sales_list,medium,I033,False,False,False,False,WRONG_RESULT,ഗുജറാത്തിലെ വരുമാനത്തിന്റെ അടിസ്ഥാനത്തിൽ മുന്നിലുള്ള 5 വിൽപ്പനകൾ പട്ടികപ്പെടുത്തൂ,"SELECT sale_id, order_date, state, city, clothing_type, revenue FROM zudio_sales WHERE state = 'Gujarat' ORDER BY revenue DESC, sale_id LIMIT 5;","-- Interpreted as: List top 5 sales by revenue in Gujarat
+SELECT sale_id, revenue
+FROM zudio_sales
+WHERE state = 'Gujarat'
+ORDER BY revenue DESC
+LIMIT 5;","5 rows: [(2077.0, '2024-04-21', 'Gujarat', 'Patna', 'Hoodies', 23440.0), (298.0, '2024-11-04', 'Gujarat', 'Nagpur', 'Skirts', 23808.0), (3946.0, '2024-06-12', 'Gujarat', 'Lucknow', 'Dresses', 23992.0)]","5 rows: [(2077.0, 23440.0), (298.0, 23808.0), (3946.0, 23992.0)]",groq,openai/gpt-oss-120b

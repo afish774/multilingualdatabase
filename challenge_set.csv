@@ -1,0 +1,41 @@
+﻿row_id,intent_id,intent_type,difficulty,language,phrasing_style,question,db_type,query,split
+1,C01,natural_phrasing,easy,EN,hand_written,How much revenue did kids' clothing bring in during October?,SQLite,SELECT SUM(revenue) FROM zudio_sales WHERE category='Kids' AND month='October';,challenge
+2,C01,natural_phrasing,easy,HI,hand_written,अक्टूबर में बच्चों के कपड़ों से कुल कितना राजस्व मिला?,SQLite,SELECT SUM(revenue) FROM zudio_sales WHERE category='Kids' AND month='October';,challenge
+3,C01,natural_phrasing,easy,AR,hand_written,كم بلغت إيرادات ملابس الأطفال خلال شهر أكتوبر؟,SQLite,SELECT SUM(revenue) FROM zudio_sales WHERE category='Kids' AND month='October';,challenge
+4,C01,natural_phrasing,easy,ML,hand_written,ഒക്ടോബറിൽ കുട്ടികളുടെ വസ്ത്രങ്ങളിൽ നിന്ന് എത്ര വരുമാനം ലഭിച്ചു?,SQLite,SELECT SUM(revenue) FROM zudio_sales WHERE category='Kids' AND month='October';,challenge
+5,C02,natural_phrasing,medium,EN,hand_written,Which three states made us the most profit?,SQLite,"SELECT state, SUM(sales_profit) FROM zudio_sales GROUP BY state ORDER BY SUM(sales_profit) DESC LIMIT 3;",challenge
+6,C02,natural_phrasing,medium,HI,hand_written,सबसे ज़्यादा मुनाफ़ा कमाने वाले तीन राज्य कौन से हैं?,SQLite,"SELECT state, SUM(sales_profit) FROM zudio_sales GROUP BY state ORDER BY SUM(sales_profit) DESC LIMIT 3;",challenge
+7,C02,natural_phrasing,medium,AR,hand_written,ما هي الولايات الثلاث الأكثر ربحاً لنا؟,SQLite,"SELECT state, SUM(sales_profit) FROM zudio_sales GROUP BY state ORDER BY SUM(sales_profit) DESC LIMIT 3;",challenge
+8,C02,natural_phrasing,medium,ML,hand_written,ഏറ്റവും കൂടുതൽ ലാഭം നേടിത്തന്ന മൂന്ന് സംസ്ഥാനങ്ങൾ ഏതൊക്കെയാണ്?,SQLite,"SELECT state, SUM(sales_profit) FROM zudio_sales GROUP BY state ORDER BY SUM(sales_profit) DESC LIMIT 3;",challenge
+9,C03,unseen_column,medium,EN,hand_written,How many different customers bought jackets?,SQLite,SELECT COUNT(DISTINCT customer_id) FROM zudio_sales WHERE clothing_type='Jackets';,challenge
+10,C03,unseen_column,medium,HI,hand_written,कितने अलग-अलग ग्राहकों ने जैकेट खरीदी?,SQLite,SELECT COUNT(DISTINCT customer_id) FROM zudio_sales WHERE clothing_type='Jackets';,challenge
+11,C03,unseen_column,medium,AR,hand_written,كم عدد العملاء المختلفين الذين اشتروا الجاكيتات؟,SQLite,SELECT COUNT(DISTINCT customer_id) FROM zudio_sales WHERE clothing_type='Jackets';,challenge
+12,C03,unseen_column,medium,ML,hand_written,ജാക്കറ്റ് വാങ്ങിയ എത്ര വ്യത്യസ്ത ഉപഭോക്താക്കളുണ്ട്?,SQLite,SELECT COUNT(DISTINCT customer_id) FROM zudio_sales WHERE clothing_type='Jackets';,challenge
+13,C04,unseen_column,medium,EN,hand_written,What is the average staff count in rented stores?,SQLite,SELECT AVG(staff_count) FROM zudio_sales WHERE store_type='Rented';,challenge
+14,C04,unseen_column,medium,HI,hand_written,किराये के स्टोर्स में औसत स्टाफ संख्या कितनी है?,SQLite,SELECT AVG(staff_count) FROM zudio_sales WHERE store_type='Rented';,challenge
+15,C04,unseen_column,medium,AR,hand_written,ما متوسط عدد الموظفين في المتاجر المستأجرة؟,SQLite,SELECT AVG(staff_count) FROM zudio_sales WHERE store_type='Rented';,challenge
+16,C04,unseen_column,medium,ML,hand_written,വാടക സ്റ്റോറുകളിലെ ശരാശരി ജീവനക്കാരുടെ എണ്ണം എത്രയാണ്?,SQLite,SELECT AVG(staff_count) FROM zudio_sales WHERE store_type='Rented';,challenge
+17,C05,unseen_city,easy,EN,hand_written,How many items did we sell in Visakhapatnam?,SQLite,SELECT SUM(quantity) FROM zudio_sales WHERE city='Visakhapatnam';,challenge
+18,C05,unseen_city,easy,HI,hand_written,Visakhapatnam में कुल कितने आइटम बिके?,SQLite,SELECT SUM(quantity) FROM zudio_sales WHERE city='Visakhapatnam';,challenge
+19,C05,unseen_city,easy,AR,hand_written,كم عدد القطع التي بعناها في Visakhapatnam؟,SQLite,SELECT SUM(quantity) FROM zudio_sales WHERE city='Visakhapatnam';,challenge
+20,C05,unseen_city,easy,ML,hand_written,Visakhapatnam-ൽ ആകെ എത്ര ഇനങ്ങൾ വിറ്റു?,SQLite,SELECT SUM(quantity) FROM zudio_sales WHERE city='Visakhapatnam';,challenge
+21,C06,code_mixed_typos,medium,EN,hand_written,totl revnue in Gujrat for womens category,SQLite,SELECT SUM(revenue) FROM zudio_sales WHERE state='Gujarat' AND category='Women';,challenge
+22,C06,code_mixed_typos,medium,HI,hand_written,Gujarat में Women category का total revenue बताओ,SQLite,SELECT SUM(revenue) FROM zudio_sales WHERE state='Gujarat' AND category='Women';,challenge
+23,C06,code_mixed_typos,medium,AR,hand_written,اعطني total revenue لفئة Women في Gujarat,SQLite,SELECT SUM(revenue) FROM zudio_sales WHERE state='Gujarat' AND category='Women';,challenge
+24,C06,code_mixed_typos,medium,ML,hand_written,Gujarat-ലെ Women category-യുടെ total revenue പറയൂ,SQLite,SELECT SUM(revenue) FROM zudio_sales WHERE state='Gujarat' AND category='Women';,challenge
+25,C07,time_expression,hard,EN,hand_written,What was our total revenue in the second half of the year?,SQLite,SELECT SUM(revenue) FROM zudio_sales WHERE order_date >= '2024-07-01';,challenge
+26,C07,time_expression,hard,HI,hand_written,साल की दूसरी छमाही में कुल राजस्व कितना रहा?,SQLite,SELECT SUM(revenue) FROM zudio_sales WHERE order_date >= '2024-07-01';,challenge
+27,C07,time_expression,hard,AR,hand_written,ما هو إجمالي الإيرادات في النصف الثاني من العام؟,SQLite,SELECT SUM(revenue) FROM zudio_sales WHERE order_date >= '2024-07-01';,challenge
+28,C07,time_expression,hard,ML,hand_written,വർഷത്തിന്റെ രണ്ടാം പകുതിയിൽ മൊത്തം വരുമാനം എത്രയായിരുന്നു?,SQLite,SELECT SUM(revenue) FROM zudio_sales WHERE order_date >= '2024-07-01';,challenge
+29,C08,percentage,hard,EN,hand_written,What percentage of sales happened in rented stores?,SQLite,"SELECT ROUND(100.0*SUM(CASE WHEN store_type='Rented' THEN 1 ELSE 0 END)/COUNT(*),2) FROM zudio_sales;",challenge
+30,C08,percentage,hard,HI,hand_written,कितने प्रतिशत बिक्री किराये के स्टोर्स में हुई?,SQLite,"SELECT ROUND(100.0*SUM(CASE WHEN store_type='Rented' THEN 1 ELSE 0 END)/COUNT(*),2) FROM zudio_sales;",challenge
+31,C08,percentage,hard,AR,hand_written,ما نسبة المبيعات التي تمت في المتاجر المستأجرة؟,SQLite,"SELECT ROUND(100.0*SUM(CASE WHEN store_type='Rented' THEN 1 ELSE 0 END)/COUNT(*),2) FROM zudio_sales;",challenge
+32,C08,percentage,hard,ML,hand_written,വിൽപ്പനകളിൽ എത്ര ശതമാനം വാടക സ്റ്റോറുകളിലാണ്?,SQLite,"SELECT ROUND(100.0*SUM(CASE WHEN store_type='Rented' THEN 1 ELSE 0 END)/COUNT(*),2) FROM zudio_sales;",challenge
+33,C09,natural_phrasing,easy,EN,hand_written,What is the price of the most expensive item in the Women category?,SQLite,SELECT MAX(price) FROM zudio_sales WHERE category='Women';,challenge
+34,C09,natural_phrasing,easy,HI,hand_written,महिला श्रेणी में सबसे महंगे आइटम की कीमत क्या है?,SQLite,SELECT MAX(price) FROM zudio_sales WHERE category='Women';,challenge
+35,C09,natural_phrasing,easy,AR,hand_written,ما هو سعر أغلى منتج في فئة النساء؟,SQLite,SELECT MAX(price) FROM zudio_sales WHERE category='Women';,challenge
+36,C09,natural_phrasing,easy,ML,hand_written,സ്ത്രീകളുടെ വിഭാഗത്തിലെ ഏറ്റവും വിലകൂടിയ ഇനത്തിന്റെ വില എത്രയാണ്?,SQLite,SELECT MAX(price) FROM zudio_sales WHERE category='Women';,challenge
+37,C10,natural_phrasing,medium,EN,hand_written,"In Karnataka, which type of clothing sells the most units?",SQLite,"SELECT clothing_type, SUM(quantity) FROM zudio_sales WHERE state='Karnataka' GROUP BY clothing_type ORDER BY SUM(quantity) DESC LIMIT 1;",challenge
+38,C10,natural_phrasing,medium,HI,hand_written,कर्नाटक में किस तरह के कपड़े सबसे ज़्यादा बिकते हैं?,SQLite,"SELECT clothing_type, SUM(quantity) FROM zudio_sales WHERE state='Karnataka' GROUP BY clothing_type ORDER BY SUM(quantity) DESC LIMIT 1;",challenge
+39,C10,natural_phrasing,medium,AR,hand_written,في كارناتاكا، أي نوع من الملابس يُباع بأكبر عدد من القطع؟,SQLite,"SELECT clothing_type, SUM(quantity) FROM zudio_sales WHERE state='Karnataka' GROUP BY clothing_type ORDER BY SUM(quantity) DESC LIMIT 1;",challenge
+40,C10,natural_phrasing,medium,ML,hand_written,കർണാടകയിൽ ഏത് തരം വസ്ത്രമാണ് ഏറ്റവും കൂടുതൽ വിറ്റുപോകുന്നത്?,SQLite,"SELECT clothing_type, SUM(quantity) FROM zudio_sales WHERE state='Karnataka' GROUP BY clothing_type ORDER BY SUM(quantity) DESC LIMIT 1;",challenge

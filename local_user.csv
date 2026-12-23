@@ -1,0 +1,42 @@
+﻿language,intent_type,difficulty,correct,reason,question,gold_sql,pred_sql,gold_result,pred_result
+AR,above_average,hard,False,WRONG_RESULT,أي من الفروع تمكنت من تحقيق عوائد ربحية إجمالية تفوق المتوسط العام لجميع المتاجر؟,"SELECT store_number, SUM(sales_profit) FROM zudio_sales GROUP BY store_number HAVING SUM(sales_profit) > (SELECT AVG(t) FROM (SELECT SUM(sales_profit) AS t FROM zudio_sales GROUP BY store_number)) ORDER BY SUM(sales_profit) DESC;","-- Interpreted as: Which store numbers have total revenue profit rate/margin above the overall average?
+
+SELECT store_number
+FROM zudio_sales
+GROUP BY store_number
+HAVING SUM(sales_profit) / SUM(revenue) > (
+    SELECT AVG(sales_profit) / SUM(revenue) 
+    FROM zudio_sales
+)
+ORDER BY SUM(sales_profit) / SUM(revenue) DESC;","50 rows: [(10, 260019.6), (100, 277630.0), (12, 261750.4)]","100 rows: [(1,), (10,), (100,)]"
+ML,above_average,hard,False,WRONG_RESULT,എല്ലാ വസ്ത്ര ഇനങ്ങളുടെയും ശരാശരി ലാഭനിരക്കിനെ മറികടന്ന് മികച്ച ആകെ ലാഭം നേടിയ വസ്ത്ര ഇനങ്ങൾ ഏതൊക്കെയാണ്?,"SELECT clothing_type, SUM(sales_profit) FROM zudio_sales GROUP BY clothing_type HAVING SUM(sales_profit) > (SELECT AVG(t) FROM (SELECT SUM(sales_profit) AS t FROM zudio_sales GROUP BY clothing_type)) ORDER BY SUM(sales_profit) DESC;","-- Interpreted as: Find the clothing type that has the highest average profit rate among all clothing types.
+
+SELECT clothing_type, ROUND(SUM(sales_profit) / SUM(revenue), 4) AS average_profit_rate
+FROM zudio_sales
+GROUP BY clothing_type
+ORDER BY average_profit_rate DESC
+LIMIT 1;","8 rows: [('Dresses', 2373512.4), ('Hoodies', 2289815.2), ('Jackets', 2304795.6)]","1 rows: [('Tops', 0.4)]"
+HI,having,hard,True,,उन महीनों का ब्योरा दीजिए जब हमारा कुल शुद्ध लाभ 2300000 के आंकड़े को पार कर गया।,"SELECT month, SUM(sales_profit) FROM zudio_sales GROUP BY month HAVING SUM(sales_profit) > 2300000 ORDER BY SUM(sales_profit) DESC;","-- Interpreted as: List the months when our total net profit exceeded 2300000.
+
+
+SELECT month, SUM(sales_profit) AS total_profit
+FROM zudio_sales
+GROUP BY month
+HAVING SUM(sales_profit) > 2300000
+ORDER BY total_profit DESC;","4 rows: [('August', 2318573.2), ('January', 2304772.4), ('November', 2312898.4)]","4 rows: [('August', 2318573.2), ('January', 2304772.4), ('November', 2312898.4)]"
+ML,list_top,medium,True,,"ഗുജറാത്ത് സംസ്ഥാനത്ത് രേഖപ്പെടുത്തിയതിൽ വെച്ച് ഏറ്റവും വലിയ വരുമാനം നേടിയ 5 വിൽപ്പന ഇടപാടുകളുടെ പൂർണ്ണ വിവരങ്ങൾ (സെയിൽ ഐഡി, തീയതി, നഗരം, വസ്ത്ര ഇനം, വരുമാനം) നൽകുക.","SELECT sale_id, order_date, city, clothing_type, revenue FROM zudio_sales WHERE state='Gujarat' ORDER BY revenue DESC, sale_id LIMIT 5;","-- Interpreted as: Provide the full details (sale_id, order_date, city, clothing_type, revenue) of the top 5 sales that generated the highest revenue in Gujarat state.
+
+
+SELECT sale_id, order_date, city, clothing_type, revenue 
+FROM zudio_sales 
+WHERE state = 'Gujarat' 
+ORDER BY revenue DESC 
+LIMIT 5;","5 rows: [(2077, '2024-04-21', 'Patna', 'Hoodies', 23440), (298, '2024-11-04', 'Nagpur', 'Skirts', 23808), (3946, '2024-06-12', 'Lucknow', 'Dresses', 23992)]","5 rows: [(2077, '2024-04-21', 'Patna', 'Hoodies', 23440), (298, '2024-11-04', 'Nagpur', 'Skirts', 23808), (3946, '2024-06-12', 'Lucknow', 'Dresses', 23992)]"
+ML_roman,code_mixed,medium,False,WRONG_RESULT,Women category-il ettavum kuravu total profit ulla store number ethanu?,SELECT store_number FROM zudio_sales WHERE category='Women' GROUP BY store_number ORDER BY SUM(sales_profit) ASC LIMIT 1;,"-- Interpreted as: Find the store number that has the highest total profit for the Women category.
+
+SELECT store_number 
+FROM zudio_sales 
+WHERE category = 'Women' 
+GROUP BY store_number 
+ORDER BY SUM(sales_profit) DESC 
+LIMIT 1;","1 rows: [(81,)]","1 rows: [(87,)]"

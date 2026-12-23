@@ -1,0 +1,23 @@
+Database: SQLite (file: zudio.db)
+
+CREATE TABLE zudio_sales(
+ sale_id INTEGER PRIMARY KEY,      -- unique row id (one row = one sale line)
+ order_id INTEGER,                 -- order number (can repeat across rows)
+ order_date TEXT,                  -- 'YYYY-MM-DD', range 2024-01-01 to 2024-12-03
+ month TEXT,                       -- full English month name, e.g. 'January'
+ state TEXT, city TEXT, postal_code INTEGER,
+ store_number INTEGER,             -- 1..100
+ store_type TEXT,                  -- 'Owned' or 'Rented'
+ store_open_date TEXT, selling_area_sqft INTEGER, staff_count INTEGER,
+ operating_hours TEXT,
+ parking_availability TEXT,        -- 'Available' or 'Not Available'
+ security_features TEXT,           -- 'CCTV', 'Alarm', 'CCTV, Alarm' or 'None'
+ category TEXT,                    -- 'Women', 'Men', 'Kids'
+ clothing_type TEXT,               -- Dresses, Skirts, Hoodies, Jackets, Tops, Shoes, Jeans, Pants, Sweaters, T-shirts, Shirts
+ product_id INTEGER, customer_id INTEGER,
+ price INTEGER,                    -- unit price in INR
+ quantity INTEGER,                 -- units sold (1..8)
+ revenue INTEGER,                  -- price * quantity
+ sales_profit REAL                 -- profit for the sale line (40% of revenue in this data)
+);
+CREATE TABLE state_regions(state TEXT PRIMARY KEY, region TEXT);  -- region: North, South, East, West (added by us)

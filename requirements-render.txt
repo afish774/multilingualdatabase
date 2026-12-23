@@ -1,0 +1,12 @@
+sqlglot
+pandas
+scikit-learn
+requests
+fastapi
+uvicorn
+python-dotenv
+python-multipart
+openpyxl
+gradio_client
+pymongo>=4.15.0
+pymongosql>=0.7.0
